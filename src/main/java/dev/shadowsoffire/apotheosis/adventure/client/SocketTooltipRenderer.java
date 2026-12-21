@@ -2,12 +2,9 @@ package dev.shadowsoffire.apotheosis.adventure.client;
 
 import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-
 import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.adventure.socket.SocketedGems;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemInstance;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -22,7 +19,8 @@ public class SocketTooltipRenderer implements ClientTooltipComponent {
     public static final ResourceLocation SOCKET = new ResourceLocation(Apotheosis.MODID, "textures/gui/socket.png");
 
     private final SocketComponent comp;
-    private final int spacing = Minecraft.getInstance().font.lineHeight + 2;
+    /** Trascendencia: cada ranura ocupa una fila de 20 px con la gema real a tamaño completo. */
+    private final int spacing = 20;
 
     public SocketTooltipRenderer(SocketComponent comp) {
         this.comp = comp;
@@ -37,7 +35,9 @@ public class SocketTooltipRenderer implements ClientTooltipComponent {
     public int getWidth(Font font) {
         int maxWidth = 0;
         for (GemInstance inst : this.comp.gems.gems()) {
-            maxWidth = Math.max(maxWidth, font.width(getSocketDesc(inst)) + 12);
+            int w = font.width(getSocketDesc(inst));
+            if (inst.isValid()) w = Math.max(w, font.width(inst.gemStack().getHoverName()));
+            maxWidth = Math.max(maxWidth, w + 22);
         }
         return maxWidth;
     }
@@ -45,15 +45,12 @@ public class SocketTooltipRenderer implements ClientTooltipComponent {
     @Override
     public void renderImage(Font font, int x, int y, GuiGraphics gfx) {
         for (int i = 0; i < this.comp.gems.size(); i++) {
-            gfx.blit(SOCKET, x, y + this.spacing * i, 0, 0, 0, 9, 9, 9, 9);
+            // marco de la ranura al doble de tamaño, para que entre la gema de 16 px
+            gfx.blit(SOCKET, x, y + this.spacing * i, 18, 18, 0F, 0F, 9, 9, 9, 9);
         }
         for (GemInstance inst : this.comp.gems()) {
             if (inst.isValid()) {
-                PoseStack pose = gfx.pose();
-                pose.pushPose();
-                pose.scale(0.5F, 0.5F, 1);
-                gfx.renderFakeItem(inst.gemStack(), 2 * x + 1, 2 * y + 1);
-                pose.popPose();
+                gfx.renderFakeItem(inst.gemStack(), x + 1, y + 1);
             }
             y += this.spacing;
         }
@@ -62,7 +59,16 @@ public class SocketTooltipRenderer implements ClientTooltipComponent {
     @Override
     public void renderText(Font pFont, int pX, int pY, Matrix4f pMatrix4f, BufferSource pBufferSource) {
         for (int i = 0; i < this.comp.gems.size(); i++) {
-            pFont.drawInBatch(getSocketDesc(this.comp.gems.get(i)), pX + 12, pY + 1 + this.spacing * i, 0xAABBCC, true, pMatrix4f, pBufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+            GemInstance inst = this.comp.gems.get(i);
+            int rowY = pY + this.spacing * i;
+            if (inst.isValid()) {
+                // nombre de la gema con el color de su calidad, y debajo lo que da en este ítem
+                pFont.drawInBatch(inst.gemStack().getHoverName(), pX + 22, rowY + 1, 0xFFFFFF, true, pMatrix4f, pBufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+                pFont.drawInBatch(getSocketDesc(inst), pX + 22, rowY + 11, 0xAABBCC, true, pMatrix4f, pBufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+            }
+            else {
+                pFont.drawInBatch(getSocketDesc(inst), pX + 22, rowY + 6, 0x8899AA, true, pMatrix4f, pBufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+            }
         }
     }
 

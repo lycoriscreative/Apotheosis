@@ -7,7 +7,7 @@
 	"display": {
 		"icon": {
 			"item": "apotheosis:gem",
-			"nbt": "{gem:\"apotheosis:the_nether/blood_lord\"}"
+			"nbt": "{gem:\"apotheosis:trascendencia/heliotropo_sangriento\"}"
 		},
 		"title": {
 			"translate": "advancements.apotheosis.mythic_gem"

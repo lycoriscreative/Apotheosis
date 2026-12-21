@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "apotheosis:items/gems/trascendencia/ojo_del_vacio_4_brillante"
+    }
+}

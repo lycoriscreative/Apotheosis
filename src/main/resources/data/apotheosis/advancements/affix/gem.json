@@ -7,7 +7,7 @@
 	"display": {
 		"icon": {
 			"item": "apotheosis:gem",
-			"nbt": "{gem:\"apotheosis:core/guardian\"}"
+			"nbt": "{gem:\"apotheosis:trascendencia/rubi_igneo\"}"
 		},
 		"title": {
 			"translate": "advancements.apotheosis.gem"

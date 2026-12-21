@@ -1,0 +1,90 @@
+{
+  "weight": 7,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "melee_weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon"
+        ]
+      },
+      "attribute": "minecraft:generic.attack_speed",
+      "operation": "MULTIPLY_TOTAL",
+      "values": {
+        "common": 0.03,
+        "uncommon": 0.05,
+        "rare": 0.07,
+        "epic": 0.1,
+        "mythic": 0.13,
+        "ancient": 0.17
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "ranged_weapon",
+        "types": [
+          "bow",
+          "crossbow"
+        ]
+      },
+      "attribute": "attributeslib:draw_speed",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.03,
+        "uncommon": 0.05,
+        "rare": 0.07,
+        "epic": 0.1,
+        "mythic": 0.13,
+        "ancient": 0.17
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "helmet",
+          "chestplate",
+          "leggings",
+          "boots"
+        ]
+      },
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "MULTIPLY_TOTAL",
+      "values": {
+        "common": 0.02,
+        "uncommon": 0.03,
+        "rare": 0.05,
+        "epic": 0.07,
+        "mythic": 0.09,
+        "ancient": 0.12
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "breaker",
+        "types": [
+          "pickaxe",
+          "shovel"
+        ]
+      },
+      "attribute": "attributeslib:mining_speed",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.04,
+        "uncommon": 0.07,
+        "rare": 0.1,
+        "epic": 0.14,
+        "mythic": 0.19,
+        "ancient": 0.25
+      }
+    }
+  ]
+}

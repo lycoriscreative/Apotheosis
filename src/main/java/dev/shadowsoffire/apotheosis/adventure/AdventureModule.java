@@ -13,6 +13,8 @@ import com.google.common.collect.ImmutableSet;
 import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.Apotheosis.ApotheosisConstruction;
 import dev.shadowsoffire.apotheosis.Apotheosis.ApotheosisReloadEvent;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.ElementEvents;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.TrascendenciaObjects;
 import dev.shadowsoffire.apotheosis.adventure.Adventure.Blocks;
 import dev.shadowsoffire.apotheosis.adventure.Adventure.Items;
 import dev.shadowsoffire.apotheosis.adventure.affix.AffixRegistry;
@@ -67,6 +69,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -87,6 +90,12 @@ public class AdventureModule {
 
     public AdventureModule() {
         Adventure.bootstrap();
+        TrascendenciaObjects.bootstrap();
+    }
+
+    @SubscribeEvent
+    public void trascendenciaAttribs(EntityAttributeModificationEvent e) {
+        TrascendenciaObjects.applyAttribs(e);
     }
 
     @SubscribeEvent
@@ -100,6 +109,7 @@ public class AdventureModule {
         this.reload(null);
         MinecraftForge.EVENT_BUS.register(new AdventureEvents());
         MinecraftForge.EVENT_BUS.register(new BossEvents());
+        MinecraftForge.EVENT_BUS.register(new ElementEvents());
         MinecraftForge.EVENT_BUS.addListener(this::reload);
         RarityRegistry.INSTANCE.registerToBus();
         AffixRegistry.INSTANCE.registerToBus();

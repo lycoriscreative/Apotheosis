@@ -7,7 +7,7 @@
 	"display": {
 		"icon": {
 			"item": "apotheosis:gem",
-			"nbt": "{gem:\"apotheosis:core/splendor\"}"
+			"nbt": "{gem:\"apotheosis:trascendencia/zafiro_glacial\"}"
 		},
 		"title": {
 			"translate": "advancements.apotheosis.rare_gem"

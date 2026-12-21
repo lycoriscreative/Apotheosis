@@ -1,0 +1,30 @@
+{
+  "weight": 7,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon",
+          "bow",
+          "crossbow"
+        ]
+      },
+      "attribute": "attributeslib:crit_damage",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.08,
+        "uncommon": 0.12,
+        "rare": 0.18,
+        "epic": 0.25,
+        "mythic": 0.34,
+        "ancient": 0.45
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "apotheosis:items/gems/trascendencia/espinela_de_la_sed_eterna_2_tallada"
+    }
+}

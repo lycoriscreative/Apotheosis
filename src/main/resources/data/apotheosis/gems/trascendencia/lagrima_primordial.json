@@ -1,0 +1,53 @@
+{
+  "weight": 10,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon",
+          "bow",
+          "crossbow"
+        ]
+      },
+      "attribute": "apotheosis:primordial_damage",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.02,
+        "uncommon": 0.03,
+        "rare": 0.05,
+        "epic": 0.07,
+        "mythic": 0.09,
+        "ancient": 0.12
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "defensive",
+        "types": [
+          "helmet",
+          "chestplate",
+          "leggings",
+          "boots",
+          "shield"
+        ]
+      },
+      "attribute": "apotheosis:primordial_resistance",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.01,
+        "uncommon": 0.02,
+        "rare": 0.03,
+        "epic": 0.05,
+        "mythic": 0.07,
+        "ancient": 0.09
+      }
+    }
+  ]
+}

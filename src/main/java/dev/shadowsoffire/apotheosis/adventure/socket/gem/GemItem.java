@@ -15,6 +15,7 @@ import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import dev.shadowsoffire.placebo.tabs.ITabFiller;
 import net.minecraft.ChatFormatting;
 import net.minecraft.ResourceLocationException;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -49,6 +50,12 @@ public class GemItem extends Item implements ITabFiller {
             return;
         }
         inst.gem().get().addInformation(pStack, inst.rarity().get(), tooltip::add);
+        // Trascendencia: línea de historia de la gema, si el idioma la tiene
+        String loreKey = "gem." + inst.gem().getId() + ".lore";
+        if (Language.getInstance().has(loreKey)) {
+            tooltip.add(Component.empty());
+            tooltip.add(Component.translatable(loreKey).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        }
     }
 
     @Override

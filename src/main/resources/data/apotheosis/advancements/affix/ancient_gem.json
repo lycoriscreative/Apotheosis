@@ -7,7 +7,7 @@
 	"display": {
 		"icon": {
 			"item": "apotheosis:gem",
-			"nbt": "{gem:\"apotheosis:the_end/endersurge\"}"
+			"nbt": "{gem:\"apotheosis:trascendencia/lagrima_primordial\"}"
 		},
 		"title": {
 			"translate": "advancements.apotheosis.ancient_gem"

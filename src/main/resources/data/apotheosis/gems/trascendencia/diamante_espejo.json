@@ -1,0 +1,30 @@
+{
+  "weight": 7,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "defensive",
+        "types": [
+          "helmet",
+          "chestplate",
+          "leggings",
+          "boots",
+          "shield"
+        ]
+      },
+      "attribute": "apotheosis:reflect_elemental",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.03,
+        "uncommon": 0.05,
+        "rare": 0.08,
+        "epic": 0.11,
+        "mythic": 0.15,
+        "ancient": 0.2
+      }
+    }
+  ]
+}

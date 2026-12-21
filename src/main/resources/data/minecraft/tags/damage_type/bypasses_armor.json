@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
+    "apotheosis:corrupted",
+    "apotheosis:element_arcane",
+    "apotheosis:element_darkness",
+    "apotheosis:element_fire",
+    "apotheosis:element_ice",
+    "apotheosis:element_light",
+    "apotheosis:element_lightning",
+    "apotheosis:element_poison",
+    "apotheosis:element_primordial",
+    "apotheosis:element_wind",
     "apotheosis:execute",
-    "apotheosis:psychic",
-    "apotheosis:corrupted"
+    "apotheosis:psychic"
   ]
 }

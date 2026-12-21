@@ -1,0 +1,74 @@
+{
+  "weight": 0,
+  "quality": 0,
+  "dimensions": [],
+  "min_rarity": "ancient",
+  "unique": true,
+  "bonuses": [
+    {
+      "type": "apotheosis:all_stats",
+      "gem_class": {
+        "key": "weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon",
+          "bow",
+          "crossbow"
+        ]
+      },
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.1,
+        "uncommon": 0.1,
+        "rare": 0.1,
+        "epic": 0.1,
+        "mythic": 0.1,
+        "ancient": 0.1
+      },
+      "attributes": [
+        "apotheosis:fire_damage",
+        "apotheosis:ice_damage",
+        "apotheosis:lightning_damage",
+        "apotheosis:poison_damage",
+        "apotheosis:wind_damage",
+        "apotheosis:darkness_damage",
+        "apotheosis:light_damage",
+        "apotheosis:arcane_damage"
+      ]
+    },
+    {
+      "type": "apotheosis:all_stats",
+      "gem_class": {
+        "key": "defensive",
+        "types": [
+          "helmet",
+          "chestplate",
+          "leggings",
+          "boots",
+          "shield"
+        ]
+      },
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.1,
+        "uncommon": 0.1,
+        "rare": 0.1,
+        "epic": 0.1,
+        "mythic": 0.1,
+        "ancient": 0.1
+      },
+      "attributes": [
+        "apotheosis:physical_resistance",
+        "apotheosis:fire_resistance",
+        "apotheosis:ice_resistance",
+        "apotheosis:lightning_resistance",
+        "apotheosis:poison_resistance",
+        "apotheosis:wind_resistance",
+        "apotheosis:darkness_resistance",
+        "apotheosis:light_resistance",
+        "apotheosis:arcane_resistance"
+      ]
+    }
+  ]
+}

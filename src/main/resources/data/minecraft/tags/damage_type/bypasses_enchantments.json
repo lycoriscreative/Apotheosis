@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "apotheosis:element_primordial",
     "apotheosis:execute"
   ]
 }

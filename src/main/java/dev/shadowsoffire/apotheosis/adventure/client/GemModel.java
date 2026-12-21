@@ -5,6 +5,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import dev.shadowsoffire.apotheosis.Apotheosis;
+import dev.shadowsoffire.apotheosis.adventure.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.Gem;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemItem;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
@@ -16,6 +18,7 @@ import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -42,7 +45,14 @@ public class GemModel implements BakedModel {
     public BakedModel resolve(BakedModel original, ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity entity, int seed) {
         DynamicHolder<Gem> gem = GemItem.getGem(stack);
         if (gem.isBound()) {
-            return Minecraft.getInstance().getModelManager().getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath()));
+            ModelManager models = Minecraft.getInstance().getModelManager();
+            // Trascendencia: un modelo por calidad (gems/<gema>/<rareza>), si existe
+            DynamicHolder<LootRarity> rarity = AffixHelper.getRarity(stack);
+            if (rarity.isBound()) {
+                BakedModel byQuality = models.getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath() + "/" + rarity.getId().getPath()));
+                if (byQuality != models.getMissingModel()) return byQuality;
+            }
+            return models.getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath()));
         }
         return original;
     }

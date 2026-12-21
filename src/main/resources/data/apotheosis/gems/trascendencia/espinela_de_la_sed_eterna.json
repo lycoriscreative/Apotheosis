@@ -1,0 +1,52 @@
+{
+  "weight": 7,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon",
+          "bow",
+          "crossbow"
+        ]
+      },
+      "attribute": "apotheosis:omnivamp",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.01,
+        "uncommon": 0.015,
+        "rare": 0.02,
+        "epic": 0.03,
+        "mythic": 0.04,
+        "ancient": 0.05
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "helmet",
+          "chestplate",
+          "leggings",
+          "boots"
+        ]
+      },
+      "attribute": "attributeslib:overheal",
+      "operation": "ADDITION",
+      "values": {
+        "common": 0.05,
+        "uncommon": 0.1,
+        "rare": 0.15,
+        "epic": 0.2,
+        "mythic": 0.3,
+        "ancient": 0.4
+      }
+    }
+  ]
+}

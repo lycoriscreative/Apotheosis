@@ -1,0 +1,84 @@
+{
+  "weight": 7,
+  "quality": 1.0,
+  "dimensions": [],
+  "bonuses": [
+    {
+      "type": "apotheosis:mob_effect",
+      "gem_class": {
+        "key": "melee_weapon",
+        "types": [
+          "sword",
+          "trident",
+          "heavy_weapon"
+        ]
+      },
+      "mob_effect": "apotheosis:herida",
+      "target": "attack_target",
+      "values": {
+        "common": {
+          "duration": 60,
+          "amplifier": 0
+        },
+        "uncommon": {
+          "duration": 100,
+          "amplifier": 0
+        },
+        "rare": {
+          "duration": 100,
+          "amplifier": 1
+        },
+        "epic": {
+          "duration": 120,
+          "amplifier": 2
+        },
+        "mythic": {
+          "duration": 140,
+          "amplifier": 3
+        },
+        "ancient": {
+          "duration": 160,
+          "amplifier": 4
+        }
+      }
+    },
+    {
+      "type": "apotheosis:mob_effect",
+      "gem_class": {
+        "key": "ranged_weapon",
+        "types": [
+          "bow",
+          "crossbow"
+        ]
+      },
+      "mob_effect": "apotheosis:herida",
+      "target": "arrow_target",
+      "values": {
+        "common": {
+          "duration": 60,
+          "amplifier": 0
+        },
+        "uncommon": {
+          "duration": 100,
+          "amplifier": 0
+        },
+        "rare": {
+          "duration": 100,
+          "amplifier": 1
+        },
+        "epic": {
+          "duration": 120,
+          "amplifier": 2
+        },
+        "mythic": {
+          "duration": 140,
+          "amplifier": 3
+        },
+        "ancient": {
+          "duration": 160,
+          "amplifier": 4
+        }
+      }
+    }
+  ]
+}

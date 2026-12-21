@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "apotheosis:items/gems/trascendencia/opalo_del_acecho_1_astillada"
+    }
+}
