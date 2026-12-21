@@ -1,0 +1,83 @@
+{
+  "apotheosis:fire_damage": {
+    "icon": "fire",
+    "color": "#FF7A2A",
+    "chip": true
+  },
+  "apotheosis:fire_resistance": {
+    "icon": "fire",
+    "color": "#FF7A2A"
+  },
+  "apotheosis:ice_damage": {
+    "icon": "ice",
+    "color": "#8FE3FF",
+    "chip": true
+  },
+  "apotheosis:ice_resistance": {
+    "icon": "ice",
+    "color": "#8FE3FF"
+  },
+  "apotheosis:lightning_damage": {
+    "icon": "lightning",
+    "color": "#FFE14A",
+    "chip": true
+  },
+  "apotheosis:lightning_resistance": {
+    "icon": "lightning",
+    "color": "#FFE14A"
+  },
+  "apotheosis:poison_damage": {
+    "icon": "poison",
+    "color": "#7DFF5A",
+    "chip": true
+  },
+  "apotheosis:poison_resistance": {
+    "icon": "poison",
+    "color": "#7DFF5A"
+  },
+  "apotheosis:wind_damage": {
+    "icon": "wind",
+    "color": "#BDF5E6",
+    "chip": true
+  },
+  "apotheosis:wind_resistance": {
+    "icon": "wind",
+    "color": "#BDF5E6"
+  },
+  "apotheosis:darkness_damage": {
+    "icon": "darkness",
+    "color": "#A07BFF",
+    "chip": true
+  },
+  "apotheosis:darkness_resistance": {
+    "icon": "darkness",
+    "color": "#A07BFF"
+  },
+  "apotheosis:light_damage": {
+    "icon": "light",
+    "color": "#FFF2A8",
+    "chip": true
+  },
+  "apotheosis:light_resistance": {
+    "icon": "light",
+    "color": "#FFF2A8"
+  },
+  "apotheosis:primordial_damage": {
+    "icon": "star",
+    "color": "#FFFFFF",
+    "chip": true
+  },
+  "apotheosis:primordial_resistance": {
+    "icon": "star",
+    "color": "#FFFFFF"
+  },
+  "apotheosis:arcane_damage": {
+    "icon": "rune",
+    "color": "#C77DFF",
+    "chip": true
+  },
+  "apotheosis:arcane_resistance": {
+    "icon": "rune",
+    "color": "#C77DFF"
+  }
+}

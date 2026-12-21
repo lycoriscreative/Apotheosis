@@ -22,11 +22,6 @@ import com.mojang.datafixers.util.Either;
 
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.Apotheosis;
-import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.ComparePanels;
-import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TooltipKeys;
-import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TrascendenciaTooltip;
-import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.GeneralTooltip;
-import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.RangosData;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
 import dev.shadowsoffire.apotheosis.adventure.Adventure.Menus;
 import dev.shadowsoffire.apotheosis.adventure.AdventureConfig;
@@ -82,7 +77,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -104,9 +98,6 @@ public class AdventureModuleClient {
 
     public static void init() {
         MinecraftForge.EVENT_BUS.register(AdventureModuleClient.class);
-        MinecraftForge.EVENT_BUS.register(TrascendenciaTooltip.class);
-        MinecraftForge.EVENT_BUS.register(GeneralTooltip.class);
-        MinecraftForge.EVENT_BUS.register(ComparePanels.class);
         MenuScreens.register(Menus.REFORGING.get(), ReforgingScreen::new);
         MenuScreens.register(Menus.SALVAGE.get(), SalvagingScreen::new);
         MenuScreens.register(Menus.GEM_CUTTING.get(), GemCuttingScreen::new);
@@ -135,13 +126,6 @@ public class AdventureModuleClient {
         @SubscribeEvent
         public static void tooltipComps(RegisterClientTooltipComponentFactoriesEvent e) {
             e.register(SocketComponent.class, SocketTooltipRenderer::new);
-            e.register(TrascendenciaTooltip.PanelComponent.class, TrascendenciaTooltip.PanelRenderer::new);
-            e.register(GeneralTooltip.GeneralComponent.class, GeneralTooltip.GeneralRenderer::new);
-        }
-
-        @SubscribeEvent
-        public static void reloaders(RegisterClientReloadListenersEvent e) {
-            e.registerReloadListener(RangosData.INSTANCE);
         }
 
         @SubscribeEvent
@@ -175,10 +159,6 @@ public class AdventureModuleClient {
         public static void keys(RegisterKeyMappingsEvent e) {
             e.register(AdventureKeys.TOGGLE_RADIAL);
             e.register(AdventureKeys.WORLD_TIERS_ARENT_REAL);
-            e.register(TooltipKeys.SCROLL);
-            e.register(TooltipKeys.COMPACT);
-            e.register(TooltipKeys.COMPARE);
-            e.register(TooltipKeys.EXIT);
         }
 
         @SubscribeEvent
