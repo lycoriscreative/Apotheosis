@@ -452,8 +452,14 @@ public class TrascendenciaTooltip {
                 int by = y0 + 6 + (int) ((track - bar) * (off / (float) max));
                 gfx.fill(x0 + w - 5, y0 + 6, x0 + w - 4, y0 + h - 6, 0x33FFFFFF);
                 gfx.fill(x0 + w - 6, by, x0 + w - 3, by + bar, 0xCC000000 | Frame.lighten(this.color, 0.3F));
+                // flechas: ▲ si ya bajaste, ▼ que rebota si queda más abajo
+                if (off > 0) {
+                    small(gfx, Component.literal("▲"), x0 + w / 2, y0 + 4, 0xCCFFFFFF, 0.75F, true);
+                }
                 if (off < max) {
-                    gfx.fillGradient(x0 + 2, y0 + h - 18, x0 + w - 2, y0 + h - 3, 0x00000000, 0xE0000000);
+                    gfx.fillGradient(x0 + 2, y0 + h - 26, x0 + w - 2, y0 + h - 3, 0x00000000, 0xE0000000);
+                    int bounce = (int) Math.round(Math.sin(Util.getMillis() / 160.0) * 1.5 + 1.5);
+                    small(gfx, Component.literal("▼"), x0 + w / 2, y0 + h - 20 + bounce, 0xEEFFFFFF, 1F, true);
                     Component hint = this.pinned ? Component.translatable("tooltip.trascendencia.scroll_hint_pinned")
                         : Component.translatable("tooltip.trascendencia.scroll_hint", TooltipKeys.name(TooltipKeys.SCROLL));
                     small(gfx, hint, x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
