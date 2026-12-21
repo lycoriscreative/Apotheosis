@@ -1,0 +1,375 @@
+package dev.shadowsoffire.apotheosis.adventure.trascendencia.client;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.joml.Matrix4f;
+
+import com.mojang.datafixers.util.Either;
+
+import dev.shadowsoffire.apotheosis.adventure.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.adventure.client.SocketTooltipRenderer;
+import dev.shadowsoffire.apotheosis.adventure.loot.LootCategory;
+import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
+import dev.shadowsoffire.apotheosis.adventure.socket.SocketHelper;
+import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemInstance;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.TrascendenciaObjects.Element;
+import dev.shadowsoffire.attributeslib.api.ALObjects;
+import dev.shadowsoffire.placebo.reload.DynamicHolder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.event.RenderTooltipEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+/**
+ * El tooltip de Trascendencia para el equipo: marco por rareza, nombre centrado, números grandes,
+ * líneas con ícono de elemento y, a la derecha, las gemas reales con su calidad y lo que suman.
+ * Con Alt apretado se ve el tooltip original.
+ */
+public class TrascendenciaTooltip {
+
+    public static record PanelComponent(ItemStack stack, List<FormattedText> lines) implements TooltipComponent {}
+
+    /** Solo equipo: armas, armaduras, herramientas y escudos. */
+    public static boolean qualifies(ItemStack stack) {
+        return !stack.isEmpty() && !LootCategory.forItem(stack).isNone() && !Screen.hasAltDown();
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void gather(RenderTooltipEvent.GatherComponents e) {
+        ItemStack stack = e.getItemStack();
+        if (!qualifies(stack)) return;
+        List<FormattedText> lines = new ArrayList<>();
+        for (Either<FormattedText, TooltipComponent> el : e.getTooltipElements()) {
+            el.ifLeft(lines::add);
+            // las imágenes de otros mods y la de ranuras se reemplazan por la columna de gemas
+        }
+        e.getTooltipElements().clear();
+        e.getTooltipElements().add(Either.right(new PanelComponent(stack, lines)));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void color(RenderTooltipEvent.Color e) {
+        if (!qualifies(e.getItemStack())) return;
+        // El marco lo dibuja el panel; el fondo de vanilla queda invisible
+        e.setBackgroundStart(0);
+        e.setBackgroundEnd(0);
+        e.setBorderStart(0);
+        e.setBorderEnd(0);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+
+    static final int PAD = 8;
+    static final int GEM_COL = 96;
+    static final int LINE = 10;
+
+    public static class PanelRenderer implements ClientTooltipComponent {
+
+        private final ItemStack stack;
+        private final Font font;
+        private final int tier;
+        private final int color;
+        private final Component banner;
+        private final FormattedText name;
+        private final Component subtitle;
+        private final List<Element> chips = new ArrayList<>();
+        private final List<String[]> bigNumbers = new ArrayList<>();
+        private final List<Row> rows = new ArrayList<>();
+        private final List<GemCell> gems = new ArrayList<>();
+        private final int leftWidth;
+        private final int width;
+        private final int headerHeight;
+        private final int bodyHeight;
+
+        record Row(FormattedCharSequence text, Element icon) {}
+
+        record GemCell(GemInstance inst, List<FormattedCharSequence> name, FormattedCharSequence quality, List<FormattedCharSequence> bonus, int height) {}
+
+        public PanelRenderer(PanelComponent comp) {
+            this.stack = comp.stack();
+            this.font = Minecraft.getInstance().font;
+            List<FormattedText> lines = comp.lines();
+
+            // Rareza: la de Apotheosis si la tiene, si no la de vanilla
+            DynamicHolder<LootRarity> rar = AffixHelper.getRarity(this.stack);
+            if (rar.isBound()) {
+                this.tier = 1 + rar.get().ordinal();
+                this.color = rar.get().getColor().getValue();
+                this.banner = Component.literal(rar.get().toComponent().getString().toUpperCase());
+            }
+            else {
+                this.tier = this.stack.getRarity().ordinal();
+                Integer c = this.stack.getRarity().color.getColor();
+                this.color = c == null ? 0xAAAAAA : c;
+                this.banner = null;
+            }
+
+            this.name = lines.isEmpty() ? this.stack.getHoverName() : lines.get(0);
+            LootCategory cat = LootCategory.forItem(this.stack);
+            this.subtitle = Component.translatable(cat.getDescId());
+
+            // Números grandes
+            if (cat.isWeapon() || cat.isRanged() || cat == LootCategory.PICKAXE || cat == LootCategory.SHOVEL) {
+                double dmg = value(EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE, 1);
+                double crit = dmg * value(EquipmentSlot.MAINHAND, ALObjects.Attributes.CRIT_DAMAGE.get(), 1.5);
+                if (!cat.isRanged()) {
+                    this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.damage"), fmt(dmg), "FFFFFF" });
+                    this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.crit"), fmt(crit), "FF9A6B" });
+                }
+            }
+            else if (cat.isArmor()) {
+                EquipmentSlot slot = cat.getSlots()[0];
+                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.armor"), fmt(value(slot, Attributes.ARMOR, 0)), "FFFFFF" });
+                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.toughness"), fmt(value(slot, Attributes.ARMOR_TOUGHNESS, 0)), "FFCF9A" });
+            }
+
+            // Chips de elemento: los que el ítem da como daño
+            for (Element el : Element.values()) {
+                for (EquipmentSlot slot : cat.getSlots()) {
+                    if (!this.stack.getAttributeModifiers(slot).get(el.damage.get()).isEmpty() && !this.chips.contains(el)) this.chips.add(el);
+                }
+            }
+
+            // Líneas: todo lo que no es nombre ni lo que ya está en los números grandes
+            int maxLeft = 200;
+            String[] skip = { I18n.get(Attributes.ATTACK_DAMAGE.getDescriptionId()), I18n.get(Attributes.ARMOR.getDescriptionId()),
+                I18n.get(Attributes.ARMOR_TOUGHNESS.getDescriptionId()) };
+            int widest = 0;
+            for (int i = 1; i < lines.size(); i++) {
+                FormattedText t = lines.get(i);
+                String s = t.getString();
+                boolean skipLine = false;
+                if (!this.bigNumbers.isEmpty()) {
+                    for (String k : skip) {
+                        if (!k.isEmpty() && s.contains(k) && !s.contains("%")) skipLine = true;
+                    }
+                }
+                if (skipLine) continue;
+                Element icon = null;
+                for (Element el : Element.values()) {
+                    if (s.contains(I18n.get(el.damage.get().getDescriptionId())) || s.contains(I18n.get(el.resistance.get().getDescriptionId()))) icon = el;
+                }
+                int indent = icon == null ? 0 : 11;
+                for (FormattedCharSequence seq : this.font.split(t, maxLeft - indent)) {
+                    this.rows.add(new Row(seq, icon));
+                    widest = Math.max(widest, this.font.width(seq) + indent);
+                    icon = null;
+                }
+            }
+            while (!this.rows.isEmpty() && this.font.width(this.rows.get(this.rows.size() - 1).text()) == 0) {
+                this.rows.remove(this.rows.size() - 1);
+            }
+
+            // Gemas engastadas: icono, nombre, calidad y lo que suman en este ítem
+            int sockets = SocketHelper.getSockets(this.stack);
+            if (sockets > 0) {
+                List<GemInstance> list = SocketHelper.getGems(this.stack);
+                for (int i = 0; i < sockets; i++) {
+                    GemInstance inst = i < list.size() ? list.get(i) : null;
+                    int w = (int) (GEM_COL / 0.75F);
+                    if (inst != null && inst.isValid()) {
+                        Component gemName = Component.translatable("item.apotheosis.gem." + inst.gem().getId());
+                        List<FormattedCharSequence> n = this.font.split(gemName, w);
+                        FormattedCharSequence q = Component.translatable("gem_quality." + inst.rarity().getId())
+                            .withStyle(Style.EMPTY.withColor(inst.rarity().get().getColor())).getVisualOrderText();
+                        List<FormattedCharSequence> b = this.font.split(SocketTooltipRenderer.getSocketDesc(inst), w);
+                        int h = 18 + (int) Math.ceil((n.size() + 1 + b.size()) * 9 * 0.75F) + 4;
+                        this.gems.add(new GemCell(inst, n, q, b, h));
+                    }
+                    else {
+                        this.gems.add(new GemCell(null, this.font.split(Component.translatable("socket.apotheosis.empty"), w), null, List.of(), 18 + 9 + 4));
+                    }
+                }
+            }
+
+            int bigW = 0;
+            for (String[] b : this.bigNumbers) {
+                bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12;
+            }
+            this.leftWidth = Math.max(Math.max(widest, bigW), 120);
+            int bodyW = this.leftWidth + (this.gems.isEmpty() ? 0 : 10 + GEM_COL);
+            int headW = Math.max(this.font.width(this.name) + 16, this.banner == null ? 0 : (int) (this.font.width(this.banner) * 0.75F) + 30);
+            this.width = PAD * 2 + Math.max(bodyW, headW);
+
+            int hh = 0;
+            if (this.banner != null) hh += 10;
+            hh += 11 + 9;
+            if (!this.chips.isEmpty()) hh += 12;
+            this.headerHeight = hh + 6;
+
+            int left = (this.bigNumbers.isEmpty() ? 0 : 24) + this.rows.size() * LINE;
+            int right = 0;
+            if (!this.gems.isEmpty()) {
+                right = 10;
+                for (GemCell g : this.gems)
+                    right += g.height();
+            }
+            this.bodyHeight = Math.max(left, right);
+        }
+
+        private double value(EquipmentSlot slot, Attribute attr, double base) {
+            double add = 0, mulBase = 0, mulTotal = 1;
+            for (AttributeModifier m : this.stack.getAttributeModifiers(slot).get(attr)) {
+                if (m.getOperation() == Operation.ADDITION) add += m.getAmount();
+                else if (m.getOperation() == Operation.MULTIPLY_BASE) mulBase += m.getAmount();
+                else mulTotal *= 1 + m.getAmount();
+            }
+            double v = base + add;
+            return (v + v * mulBase) * mulTotal;
+        }
+
+        private static String fmt(double d) {
+            return Math.abs(d - Math.rint(d)) < 0.05 ? String.valueOf((long) Math.rint(d)) : String.format("%.1f", d);
+        }
+
+        @Override
+        public int getHeight() {
+            return PAD + this.headerHeight + this.bodyHeight + PAD;
+        }
+
+        @Override
+        public int getWidth(Font font) {
+            return this.width;
+        }
+
+        @Override
+        public void renderText(Font font, int x, int y, Matrix4f matrix, BufferSource buffer) {}
+
+        @Override
+        public void renderImage(Font font, int x0, int y0, GuiGraphics gfx) {
+            int w = this.width, h = this.getHeight();
+            Frame.draw(gfx, x0, y0, w, h, this.color, this.tier);
+
+            int cx = x0 + w / 2;
+            int y = y0 + PAD;
+            if (this.banner != null) {
+                small(gfx, this.banner, cx, y, 0xFF000000 | Frame.lighten(this.color, 0.35F), 0.75F, true);
+                int bw = (int) (font.width(this.banner) * 0.75F) + 16;
+                gfx.fill(cx - bw / 2, y - 2, cx + bw / 2, y - 1, 0xFF000000 | this.color);
+                gfx.fill(cx - bw / 2, y + 7, cx + bw / 2, y + 8, 0xFF000000 | this.color);
+                y += 10;
+            }
+            FormattedCharSequence nameSeq = net.minecraft.locale.Language.getInstance().getVisualOrder(this.name);
+            gfx.drawString(font, nameSeq, cx - font.width(nameSeq) / 2, y, 0xFFFFFFFF, true);
+            y += 11;
+            small(gfx, this.subtitle, cx, y, 0xFF8F8F8F, 0.75F, true);
+            y += 9;
+            if (!this.chips.isEmpty()) {
+                int total = 0;
+                for (Element el : this.chips)
+                    total += (int) (font.width(I18n.get("element.trascendencia." + el.id)) * 0.75F) + 18;
+                int cxx = cx - total / 2;
+                for (Element el : this.chips) {
+                    int cw = (int) (font.width(I18n.get("element.trascendencia." + el.id)) * 0.75F) + 14;
+                    int c = 0xFF000000 | Icons.color(el);
+                    gfx.renderOutline(cxx, y + 1, cw, 10, c);
+                    Icons.draw(gfx, el, cxx + 2, y + 2);
+                    small(gfx, Component.translatable("element.trascendencia." + el.id), cxx + 11, y + 3, c, 0.75F, false);
+                    cxx += cw + 4;
+                }
+                y += 12;
+            }
+            // divisor
+            for (int i = 0; i < w - 2 * PAD; i++) {
+                float t = 1 - Math.abs(i / (float) (w - 2 * PAD) * 2 - 1);
+                gfx.fill(x0 + PAD + i, y + 2, x0 + PAD + i + 1, y + 3, ((int) (t * 0x88) << 24) | 0xFFFFFF);
+            }
+            y += 6;
+
+            // columna izquierda
+            int lx = x0 + PAD;
+            int ly = y;
+            if (!this.bigNumbers.isEmpty()) {
+                int bx = lx;
+                for (String[] b : this.bigNumbers) {
+                    small(gfx, Component.literal(b[0]), bx, ly, 0xFF8A8A8A, 0.75F, false);
+                    gfx.pose().pushPose();
+                    gfx.pose().translate(bx, ly + 8, 0);
+                    gfx.pose().scale(1.5F, 1.5F, 1);
+                    gfx.drawString(font, b[1], 0, 0, 0xFF000000 | Integer.parseInt(b[2], 16), true);
+                    gfx.pose().popPose();
+                    bx += (int) Math.max(font.width(b[0]) * 0.75F, font.width(b[1]) * 1.5F) + 12;
+                }
+                ly += 24;
+            }
+            for (Row r : this.rows) {
+                int tx = lx;
+                if (r.icon() != null) {
+                    Icons.draw(gfx, r.icon(), lx, ly);
+                    tx += 11;
+                }
+                gfx.drawString(font, r.text(), tx, ly, 0xFFD6D6D6, true);
+                ly += LINE;
+            }
+
+            // columna derecha: gemas
+            if (!this.gems.isEmpty()) {
+                int gx = x0 + PAD + this.leftWidth + 10;
+                int gy = y;
+                small(gfx, Component.translatable("tooltip.trascendencia.gems"), gx + GEM_COL / 2, gy, 0xFF8A8A8A, 0.75F, true);
+                gy += 10;
+                for (GemCell g : this.gems) {
+                    int icx = gx + GEM_COL / 2 - 8;
+                    if (g.inst() != null) {
+                        gfx.fill(icx - 1, gy - 1, icx + 17, gy + 17, 0x40000000 | (g.inst().rarity().get().getColor().getValue() & 0xFFFFFF));
+                        gfx.renderFakeItem(g.inst().gemStack(), icx, gy);
+                    }
+                    else {
+                        Frame.emptySocket(gfx, icx, gy);
+                    }
+                    int ty = gy + 19;
+                    for (FormattedCharSequence s : g.name()) {
+                        smallSeq(gfx, s, gx + GEM_COL / 2, ty, g.inst() == null ? 0xFF9A9A9A : 0xFFE0E0E0);
+                        ty += 7;
+                    }
+                    if (g.quality() != null) {
+                        smallSeq(gfx, g.quality(), gx + GEM_COL / 2, ty, 0xFFFFFFFF);
+                        ty += 7;
+                    }
+                    for (FormattedCharSequence s : g.bonus()) {
+                        smallSeq(gfx, s, gx + GEM_COL / 2, ty, 0xFFAABBCC);
+                        ty += 7;
+                    }
+                    gy += g.height();
+                }
+            }
+        }
+
+        private void small(GuiGraphics gfx, Component c, int x, int y, int color, float scale, boolean centered) {
+            gfx.pose().pushPose();
+            int w = (int) (this.font.width(c) * scale);
+            gfx.pose().translate(centered ? x - w / 2F : x, y, 0);
+            gfx.pose().scale(scale, scale, 1);
+            gfx.drawString(this.font, c, 0, 0, color, true);
+            gfx.pose().popPose();
+        }
+
+        private void smallSeq(GuiGraphics gfx, FormattedCharSequence s, int cx, int y, int color) {
+            gfx.pose().pushPose();
+            float w = this.font.width(s) * 0.75F;
+            gfx.pose().translate(cx - w / 2F, y, 0);
+            gfx.pose().scale(0.75F, 0.75F, 1);
+            gfx.drawString(this.font, s, 0, 0, color, true);
+            gfx.pose().popPose();
+        }
+    }
+
+}
