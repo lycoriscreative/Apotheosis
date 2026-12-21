@@ -22,6 +22,7 @@ import com.mojang.datafixers.util.Either;
 
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.Apotheosis;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.ComparePanels;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TrascendenciaTooltip;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
 import dev.shadowsoffire.apotheosis.adventure.Adventure.Menus;
@@ -100,6 +101,7 @@ public class AdventureModuleClient {
     public static void init() {
         MinecraftForge.EVENT_BUS.register(AdventureModuleClient.class);
         MinecraftForge.EVENT_BUS.register(TrascendenciaTooltip.class);
+        MinecraftForge.EVENT_BUS.register(ComparePanels.class);
         MenuScreens.register(Menus.REFORGING.get(), ReforgingScreen::new);
         MenuScreens.register(Menus.SALVAGE.get(), SalvagingScreen::new);
         MenuScreens.register(Menus.GEM_CUTTING.get(), GemCuttingScreen::new);

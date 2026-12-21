@@ -47,7 +47,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  * El tooltip de Trascendencia para el equipo: marco por rareza, nombre centrado, números grandes,
  * líneas con ícono de elemento y, a la derecha, las gemas reales con su calidad y lo que suman.
  * Shift + rueda desplaza el contenido cuando no entra en la pantalla; Ctrl muestra una versión mínima.
- * Con Alt apretado se ve el tooltip original.
+ * Alt guarda el ítem para compararlo con otro (ver ComparePanels). Ctrl+Alt muestra el tooltip original.
  */
 public class TrascendenciaTooltip {
 
@@ -55,7 +55,12 @@ public class TrascendenciaTooltip {
 
     /** Solo equipo: armas, armaduras, herramientas y escudos. */
     public static boolean qualifies(ItemStack stack) {
-        return !stack.isEmpty() && !LootCategory.forItem(stack).isNone() && !Screen.hasAltDown();
+        // Ctrl+Alt muestra el tooltip original de vanilla; con una comparación abierta no hay tooltip suelto
+        return isGear(stack) && !(Screen.hasAltDown() && Screen.hasControlDown()) && !ComparePanels.locked();
+    }
+
+    public static boolean isGear(ItemStack stack) {
+        return !stack.isEmpty() && !LootCategory.forItem(stack).isNone();
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -79,7 +84,7 @@ public class TrascendenciaTooltip {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void wheel(ScreenEvent.MouseScrolled.Pre e) {
-        if (!Screen.hasShiftDown() || maxScroll <= 0 || Util.getMillis() - lastRender > 150) return;
+        if (ComparePanels.locked() || !Screen.hasShiftDown() || maxScroll <= 0 || Util.getMillis() - lastRender > 150) return;
         scroll = Mth.clamp(scroll - (int) Math.signum(e.getScrollDelta()) * 14, 0, maxScroll);
         e.setCanceled(true);
     }
@@ -121,6 +126,11 @@ public class TrascendenciaTooltip {
         private final boolean compact;
         private final int fullHeight;
         private final int visibleHeight;
+        /** Fijado en una comparación: se desplaza con su propio valor y no toca el del tooltip suelto. */
+        private final boolean pinned;
+        int localScroll = 0;
+        PanelRenderer compareTo;
+        private final List<Double> bigValues = new ArrayList<>();
 
         /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
         record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
@@ -128,6 +138,11 @@ public class TrascendenciaTooltip {
         record GemCell(GemInstance inst, List<FormattedCharSequence> name, FormattedCharSequence quality, int height) {}
 
         public PanelRenderer(PanelComponent comp) {
+            this(comp, false, Minecraft.getInstance().getWindow().getGuiScaledHeight() - 16);
+        }
+
+        public PanelRenderer(PanelComponent comp, boolean pinned, int maxHeight) {
+            this.pinned = pinned;
             this.stack = comp.stack();
             this.font = Minecraft.getInstance().font;
             List<FormattedText> lines = comp.lines();
@@ -157,12 +172,17 @@ public class TrascendenciaTooltip {
                 if (!cat.isRanged()) {
                     this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.damage"), fmt(dmg), "FFFFFF" });
                     this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.crit"), fmt(crit), "FF9A6B" });
+                    this.bigValues.add(dmg);
+                    this.bigValues.add(crit);
                 }
             }
             else if (cat.isArmor()) {
                 EquipmentSlot slot = cat.getSlots()[0];
-                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.armor"), fmt(value(slot, Attributes.ARMOR, 0)), "FFFFFF" });
-                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.toughness"), fmt(value(slot, Attributes.ARMOR_TOUGHNESS, 0)), "FFCF9A" });
+                double armor = value(slot, Attributes.ARMOR, 0), tough = value(slot, Attributes.ARMOR_TOUGHNESS, 0);
+                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.armor"), fmt(armor), "FFFFFF" });
+                this.bigNumbers.add(new String[] { I18n.get("tooltip.trascendencia.toughness"), fmt(tough), "FFCF9A" });
+                this.bigValues.add(armor);
+                this.bigValues.add(tough);
             }
 
             // Chips de elemento: los que el ítem da como daño
@@ -241,7 +261,7 @@ public class TrascendenciaTooltip {
 
             int bigW = 0;
             for (String[] b : this.bigNumbers) {
-                bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12;
+                bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12 + (pinned ? 22 : 0);
             }
             this.leftWidth = Math.max(Math.max(widest, bigW), 120);
             int bodyW = this.leftWidth + (this.gems.isEmpty() ? 0 : 10 + GEM_COL);
@@ -263,7 +283,7 @@ public class TrascendenciaTooltip {
             }
             this.bodyHeight = Math.max(left, right);
 
-            this.compact = Screen.hasControlDown();
+            this.compact = !pinned && Screen.hasControlDown() && !Screen.hasAltDown();
             if (this.compact) {
                 int nameW = this.font.width(this.name);
                 int gemsW = this.gems.size() * 18;
@@ -274,15 +294,27 @@ public class TrascendenciaTooltip {
             else {
                 this.compactWidth = 0;
                 this.fullHeight = PAD + this.headerHeight + this.bodyHeight + PAD + 6;
-                int screenH = Minecraft.getInstance().getWindow().getGuiScaledHeight();
-                this.visibleHeight = Math.min(this.fullHeight, Math.max(60, screenH - 16));
-                if (!ItemStack.matches(this.stack, scrollStack)) {
+                this.visibleHeight = Math.min(this.fullHeight, Math.max(60, maxHeight));
+                if (pinned) {
+                    // nada: la comparación lleva su propio desplazamiento
+                }
+                else if (!ItemStack.matches(this.stack, scrollStack)) {
                     scrollStack = this.stack.copy();
                     scroll = 0;
                 }
-                maxScroll = this.fullHeight - this.visibleHeight;
-                scroll = Mth.clamp(scroll, 0, Math.max(0, maxScroll));
+                if (!pinned) {
+                    maxScroll = this.fullHeight - this.visibleHeight;
+                    scroll = Mth.clamp(scroll, 0, Math.max(0, maxScroll));
+                }
             }
+        }
+
+        int overflow() {
+            return Math.max(0, this.fullHeight - this.visibleHeight);
+        }
+
+        int widthPx() {
+            return this.compact ? this.compactWidth : this.width;
         }
 
         private final int compactWidth;
@@ -328,20 +360,22 @@ public class TrascendenciaTooltip {
             }
             int w = this.width, h = this.visibleHeight;
             Frame.draw(gfx, x0, y0, w, h, this.color, this.tier);
-            int off = maxScroll > 0 ? scroll : 0;
+            int max = this.pinned ? this.overflow() : maxScroll;
+            int off = max > 0 ? (this.pinned ? Mth.clamp(this.localScroll, 0, max) : scroll) : 0;
             gfx.enableScissor(x0 + 2, y0 + 3, x0 + w - 2, y0 + h - 3);
             this.renderContent(font, x0, y0 - off, gfx);
             gfx.disableScissor();
-            if (maxScroll > 0) {
+            if (max > 0) {
                 // barra de desplazamiento y aviso
                 int track = h - 12;
                 int bar = Math.max(10, track * h / this.fullHeight);
-                int by = y0 + 6 + (int) ((track - bar) * (off / (float) maxScroll));
+                int by = y0 + 6 + (int) ((track - bar) * (off / (float) max));
                 gfx.fill(x0 + w - 5, y0 + 6, x0 + w - 4, y0 + h - 6, 0x33FFFFFF);
                 gfx.fill(x0 + w - 6, by, x0 + w - 3, by + bar, 0xCC000000 | Frame.lighten(this.color, 0.3F));
-                if (off < maxScroll) {
+                if (off < max) {
                     gfx.fillGradient(x0 + 2, y0 + h - 18, x0 + w - 2, y0 + h - 3, 0x00000000, 0xE0000000);
-                    small(gfx, Component.translatable("tooltip.trascendencia.scroll_hint"), x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
+                    String hint = this.pinned ? "tooltip.trascendencia.scroll_hint_pinned" : "tooltip.trascendencia.scroll_hint";
+                    small(gfx, Component.translatable(hint), x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
                 }
             }
         }
@@ -427,14 +461,27 @@ public class TrascendenciaTooltip {
             int ly = y;
             if (!this.bigNumbers.isEmpty()) {
                 int bx = lx;
-                for (String[] b : this.bigNumbers) {
+                for (int bi = 0; bi < this.bigNumbers.size(); bi++) {
+                    String[] b = this.bigNumbers.get(bi);
                     small(gfx, Component.literal(b[0]), bx, ly, 0xFF8A8A8A, 0.75F, false);
                     gfx.pose().pushPose();
                     gfx.pose().translate(bx, ly + 8, 0);
                     gfx.pose().scale(1.5F, 1.5F, 1);
                     gfx.drawString(font, b[1], 0, 0, 0xFF000000 | Integer.parseInt(b[2], 16), true);
                     gfx.pose().popPose();
-                    bx += (int) Math.max(font.width(b[0]) * 0.75F, font.width(b[1]) * 1.5F) + 12;
+                    int vw = (int) (font.width(b[1]) * 1.5F);
+                    // comparación: diferencia contra el primer ítem, en verde si sube y en rojo si baja
+                    Double other = this.compareTo == null ? null : this.compareTo.bigValue(b[0]);
+                    int extra = 0;
+                    if (other != null) {
+                        double d = this.bigValues.get(bi) - other;
+                        if (Math.abs(d) >= 0.05) {
+                            String ds = (d > 0 ? "+" : "") + fmt(d);
+                            small(gfx, Component.literal(ds), bx + vw + 2, ly + 13, d > 0 ? 0xFF6BE36B : 0xFFFF6B6B, 0.75F, false);
+                            extra = (int) (font.width(ds) * 0.75F) + 3;
+                        }
+                    }
+                    bx += (int) Math.max(font.width(b[0]) * 0.75F, vw + extra) + 12;
                 }
                 ly += 24;
             }
@@ -482,6 +529,12 @@ public class TrascendenciaTooltip {
                     gy += g.height();
                 }
             }
+        }
+
+        Double bigValue(String label) {
+            for (int i = 0; i < this.bigNumbers.size(); i++)
+                if (this.bigNumbers.get(i)[0].equals(label)) return this.bigValues.get(i);
+            return null;
         }
 
         private void small(GuiGraphics gfx, Component c, int x, int y, int color, float scale, boolean centered) {

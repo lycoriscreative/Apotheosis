@@ -950,5 +950,8 @@
     "substat.trascendencia.life_steal.pct": "+%s%% de robo de vida",
     "substat.trascendencia.dodge.pct": "+%s%% de esquiva",
     "substat.trascendencia.healing.pct": "+%s%% de curación recibida",
-    "tooltip.trascendencia.scroll_hint": "Shift + rueda para ver más ▼"
+    "tooltip.trascendencia.scroll_hint": "Shift + rueda para ver más ▼",
+    "tooltip.trascendencia.scroll_hint_pinned": "Rueda para ver más ▼",
+    "tooltip.trascendencia.compare_waiting": "Comparando: %s · Alt sobre otro ítem",
+    "tooltip.trascendencia.compare_exit": "Esc para salir de la comparación"
 }

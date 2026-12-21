@@ -1363,5 +1363,8 @@
     "substat.trascendencia.life_steal.pct": "+%s%% Life Steal",
     "substat.trascendencia.dodge.pct": "+%s%% Dodge Chance",
     "substat.trascendencia.healing.pct": "+%s%% Healing Received",
-    "tooltip.trascendencia.scroll_hint": "Shift + scroll for more ▼"
+    "tooltip.trascendencia.scroll_hint": "Shift + scroll for more ▼",
+    "tooltip.trascendencia.scroll_hint_pinned": "Scroll for more ▼",
+    "tooltip.trascendencia.compare_waiting": "Comparing: %s · Alt over another item",
+    "tooltip.trascendencia.compare_exit": "Esc to close the comparison"
 }
