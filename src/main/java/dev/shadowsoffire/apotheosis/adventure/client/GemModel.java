@@ -52,7 +52,9 @@ public class GemModel implements BakedModel {
                 BakedModel byQuality = models.getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath() + "/" + rarity.getId().getPath()));
                 if (byQuality != models.getMissingModel()) return byQuality;
             }
-            return models.getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath()));
+            BakedModel plain = models.getModel(new ResourceLocation(Apotheosis.MODID, "item/gems/" + gem.getId().getPath()));
+            // una gema sin modelo propio usa el modelo base en vez de la textura que falta
+            return plain != models.getMissingModel() ? plain : original;
         }
         return original;
     }

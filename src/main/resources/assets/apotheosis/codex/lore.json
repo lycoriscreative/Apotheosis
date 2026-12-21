@@ -1,0 +1,739 @@
+{
+ "_": "Historia y set de las piezas de Trascendencia. Generado por historias_mod.py desde nombres-historias.xlsx.",
+ "items": {
+  "sololeveling:demon_kings_dagger": {
+   "lore": "lore.trascendencia.sololeveling.demon_kings_dagger"
+  },
+  "mod_47ef859b:ea_sword": {
+   "lore": "lore.trascendencia.mod_47ef859b.ea_sword"
+  },
+  "sololeveling:demon_kings_long_sword": {
+   "lore": "lore.trascendencia.sololeveling.demon_kings_long_sword"
+  },
+  "soulsweapons:master_sword": {
+   "lore": "lore.trascendencia.soulsweapons.master_sword"
+  },
+  "soulsweapons:excalibur": {
+   "lore": "lore.trascendencia.soulsweapons.excalibur"
+  },
+  "soulsweapons:empowered_dawnbreaker": {
+   "lore": "lore.trascendencia.soulsweapons.empowered_dawnbreaker"
+  },
+  "soulsweapons:frostmourne": {
+   "lore": "lore.trascendencia.soulsweapons.frostmourne"
+  },
+  "soulsweapons:guts_sword": {
+   "lore": "lore.trascendencia.soulsweapons.guts_sword"
+  },
+  "descendedangel:destiny_spear": {
+   "lore": "lore.trascendencia.descendedangel.destiny_spear"
+  },
+  "soulsweapons:mjolnir": {
+   "lore": "lore.trascendencia.soulsweapons.mjolnir"
+  },
+  "terramity:murasama": {
+   "lore": "lore.trascendencia.terramity.murasama"
+  },
+  "soulsweapons:mehrunes_razor": {
+   "lore": "lore.trascendencia.soulsweapons.mehrunes_razor"
+  },
+  "terramity:nihility": {
+   "lore": "lore.trascendencia.terramity.nihility"
+  },
+  "mod_47ef859b:lion_king_rhongomyniad": {
+   "lore": "lore.trascendencia.mod_47ef859b.lion_king_rhongomyniad"
+  },
+  "mahoutsukai:rule_breaker": {
+   "lore": "lore.trascendencia.mahoutsukai.rule_breaker"
+  },
+  "terramity:titanomachy": {
+   "lore": "lore.trascendencia.terramity.titanomachy"
+  },
+  "soulsweapons:withered_wabbajack": {
+   "lore": "lore.trascendencia.soulsweapons.withered_wabbajack"
+  },
+  "draconicevolution:chaotic_bow": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_bow",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_hoe": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_hoe",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_staff": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_staff",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_axe": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_axe",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_sword": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_sword",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_shovel": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_shovel",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "draconicevolution:chaotic_pickaxe": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_pickaxe",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "avaritia:blaze_bow": {
+   "lore": "lore.trascendencia.avaritia.blaze_bow",
+   "set": "set.trascendencia.el_horno_sin_fondo"
+  },
+  "avaritia:blaze_sword": {
+   "lore": "lore.trascendencia.avaritia.blaze_sword",
+   "set": "set.trascendencia.el_horno_sin_fondo"
+  },
+  "draconicevolution:draconic_bow": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_bow",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_staff": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_staff",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_sword": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_sword",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "avaritia:infinity_bow": {
+   "lore": "lore.trascendencia.avaritia.infinity_bow",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_crossbow": {
+   "lore": "lore.trascendencia.avaritia.infinity_crossbow",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_shovel": {
+   "lore": "lore.trascendencia.avaritia.infinity_shovel",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_sword": {
+   "lore": "lore.trascendencia.avaritia.infinity_sword",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_hoe": {
+   "lore": "lore.trascendencia.avaritia.infinity_hoe",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_pickaxe": {
+   "lore": "lore.trascendencia.avaritia.infinity_pickaxe",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_axe": {
+   "lore": "lore.trascendencia.avaritia.infinity_axe",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_trident": {
+   "lore": "lore.trascendencia.avaritia.infinity_trident",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "avaritia:infinity_shield": {
+   "lore": "lore.trascendencia.avaritia.infinity_shield",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "mysticalagriculture:imperium_hoe": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_hoe",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_boots": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_boots",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_fishing_rod": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_fishing_rod",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_chestplate": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_chestplate",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_leggings": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_leggings",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_axe": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_axe",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_shovel": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_shovel",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_pickaxe": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_pickaxe",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_shears": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_shears",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "mysticalagriculture:imperium_helmet": {
+   "lore": "lore.trascendencia.mysticalagriculture.imperium_helmet",
+   "set": "set.trascendencia.la_emperatriz_sin_trono"
+  },
+  "avaritia:crystal_bow": {
+   "lore": "lore.trascendencia.avaritia.crystal_bow",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "avaritia:crystal_hoe": {
+   "lore": "lore.trascendencia.avaritia.crystal_hoe",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "avaritia:crystal_axe": {
+   "lore": "lore.trascendencia.avaritia.crystal_axe",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "avaritia:crystal_sword": {
+   "lore": "lore.trascendencia.avaritia.crystal_sword",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "avaritia:crystal_pickaxe": {
+   "lore": "lore.trascendencia.avaritia.crystal_pickaxe",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "hazennstuff:the_devourer": {
+   "lore": "lore.trascendencia.hazennstuff.the_devourer"
+  },
+  "hazennstuff:excalibur": {
+   "lore": "lore.trascendencia.hazennstuff.excalibur"
+  },
+  "terramity:railgun": {
+   "lore": "lore.trascendencia.terramity.railgun"
+  },
+  "hazennstuff:o_fortuna": {
+   "lore": "lore.trascendencia.hazennstuff.o_fortuna"
+  },
+  "terramity:olympus": {
+   "lore": "lore.trascendencia.terramity.olympus"
+  },
+  "terramity:conductite_laser_rifle": {
+   "lore": "lore.trascendencia.terramity.conductite_laser_rifle"
+  },
+  "hazennstuff:umbranova": {
+   "lore": "lore.trascendencia.hazennstuff.umbranova"
+  },
+  "forbidden_arcanus:draco_arcanus_staff": {
+   "lore": "lore.trascendencia.forbidden_arcanus.draco_arcanus_staff",
+   "set": "set.trascendencia.el_arcano_draconico"
+  },
+  "forbidden_arcanus:draco_arcanus_scepter": {
+   "lore": "lore.trascendencia.forbidden_arcanus.draco_arcanus_scepter",
+   "set": "set.trascendencia.el_arcano_draconico"
+  },
+  "forbidden_arcanus:draco_arcanus_sword": {
+   "lore": "lore.trascendencia.forbidden_arcanus.draco_arcanus_sword",
+   "set": "set.trascendencia.el_arcano_draconico"
+  },
+  "eternal_hunts:soul_boots": {
+   "lore": "lore.trascendencia.eternal_hunts.soul_boots",
+   "set": "set.trascendencia.el_cazador_eterno"
+  },
+  "eternal_hunts:soul_chestplate": {
+   "lore": "lore.trascendencia.eternal_hunts.soul_chestplate",
+   "set": "set.trascendencia.el_cazador_eterno"
+  },
+  "eternal_hunts:soul_leggings": {
+   "lore": "lore.trascendencia.eternal_hunts.soul_leggings",
+   "set": "set.trascendencia.el_cazador_eterno"
+  },
+  "eternal_hunts:soul_helmet": {
+   "lore": "lore.trascendencia.eternal_hunts.soul_helmet",
+   "set": "set.trascendencia.el_cazador_eterno"
+  },
+  "cataclysm_spellbooks:excelsius_power_chestplate": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_power_chestplate",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_resist_chestplate": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_resist_chestplate",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_speed_chestplate": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_speed_chestplate",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_leggings": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_leggings",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_power_visors": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_power_visors",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_resist_visors": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_resist_visors",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "cataclysm_spellbooks:excelsius_speed_visors": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.excelsius_speed_visors",
+   "set": "set.trascendencia.el_coloso_excelsius"
+  },
+  "voidscape:voidic_crystal_bow": {
+   "lore": "lore.trascendencia.voidscape.voidic_crystal_bow",
+   "set": "set.trascendencia.el_cristal_vacio"
+  },
+  "voidscape:voidic_crystal_xbow": {
+   "lore": "lore.trascendencia.voidscape.voidic_crystal_xbow",
+   "set": "set.trascendencia.el_cristal_vacio"
+  },
+  "voidscape:voidic_crystal_sword": {
+   "lore": "lore.trascendencia.voidscape.voidic_crystal_sword",
+   "set": "set.trascendencia.el_cristal_vacio"
+  },
+  "draconicevolution:chaotic_chestpiece": {
+   "lore": "lore.trascendencia.draconicevolution.chaotic_chestpiece",
+   "set": "set.trascendencia.el_guardian_caido"
+  },
+  "avaritia:blaze_pickaxe": {
+   "lore": "lore.trascendencia.avaritia.blaze_pickaxe",
+   "set": "set.trascendencia.el_horno_sin_fondo"
+  },
+  "mysticalagriculture:supremium_bow": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_bow",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_hoe": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_hoe",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_crossbow": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_crossbow",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_boots": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_boots",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_fishing_rod": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_fishing_rod",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_chestplate": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_chestplate",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_leggings": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_leggings",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_scythe": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_scythe",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_axe": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_axe",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_sword": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_sword",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_sickle": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_sickle",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_shovel": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_shovel",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagradditions:supremium_paxel": {
+   "lore": "lore.trascendencia.mysticalagradditions.supremium_paxel",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_pickaxe": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_pickaxe",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_watering_can": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_watering_can",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_shears": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_shears",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "mysticalagriculture:supremium_helmet": {
+   "lore": "lore.trascendencia.mysticalagriculture.supremium_helmet",
+   "set": "set.trascendencia.el_jardinero_supremo"
+  },
+  "draconicevolution:draconic_hoe": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_hoe",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_chestpiece": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_chestpiece",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_axe": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_axe",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_shovel": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_shovel",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "draconicevolution:draconic_pickaxe": {
+   "lore": "lore.trascendencia.draconicevolution.draconic_pickaxe",
+   "set": "set.trascendencia.el_linaje_draconico"
+  },
+  "spartanshields:advanced_mekanists_basic_shield": {
+   "lore": "lore.trascendencia.spartanshields.advanced_mekanists_basic_shield",
+   "set": "set.trascendencia.el_mekanista"
+  },
+  "spartanshields:basic_mekanists_basic_shield": {
+   "lore": "lore.trascendencia.spartanshields.basic_mekanists_basic_shield",
+   "set": "set.trascendencia.el_mekanista"
+  },
+  "spartanshields:advanced_mekanists_tower_shield": {
+   "lore": "lore.trascendencia.spartanshields.advanced_mekanists_tower_shield",
+   "set": "set.trascendencia.el_mekanista"
+  },
+  "spartanshields:basic_mekanists_tower_shield": {
+   "lore": "lore.trascendencia.spartanshields.basic_mekanists_tower_shield",
+   "set": "set.trascendencia.el_mekanista"
+  },
+  "evolvedmekanism:plaslitherite_hoe": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_hoe",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_boots": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_boots",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_chestplate": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_chestplate",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_leggings": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_leggings",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_axe": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_axe",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_sword": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_sword",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_shovel": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_shovel",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_paxel": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_paxel",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_pickaxe": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_pickaxe",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_helmet": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_helmet",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "evolvedmekanism:plaslitherite_shield": {
+   "lore": "lore.trascendencia.evolvedmekanism.plaslitherite_shield",
+   "set": "set.trascendencia.el_reactor_silente"
+  },
+  "malum:malignant_stronghold_boots": {
+   "lore": "lore.trascendencia.malum.malignant_stronghold_boots",
+   "set": "set.trascendencia.el_senor_de_los_espiritus_rotos"
+  },
+  "malum:malignant_stronghold_chestplate": {
+   "lore": "lore.trascendencia.malum.malignant_stronghold_chestplate",
+   "set": "set.trascendencia.el_senor_de_los_espiritus_rotos"
+  },
+  "malum:malignant_stronghold_leggings": {
+   "lore": "lore.trascendencia.malum.malignant_stronghold_leggings",
+   "set": "set.trascendencia.el_senor_de_los_espiritus_rotos"
+  },
+  "malum:malignant_stronghold_helmet": {
+   "lore": "lore.trascendencia.malum.malignant_stronghold_helmet",
+   "set": "set.trascendencia.el_senor_de_los_espiritus_rotos"
+  },
+  "voidscape:astral_bow": {
+   "lore": "lore.trascendencia.voidscape.astral_bow",
+   "set": "set.trascendencia.el_viajero_astral"
+  },
+  "voidscape:astral_xbow": {
+   "lore": "lore.trascendencia.voidscape.astral_xbow",
+   "set": "set.trascendencia.el_viajero_astral"
+  },
+  "voidscape:astral_sword": {
+   "lore": "lore.trascendencia.voidscape.astral_sword",
+   "set": "set.trascendencia.el_viajero_astral"
+  },
+  "avaritia:infinity_chestplate": {
+   "lore": "lore.trascendencia.avaritia.infinity_chestplate",
+   "set": "set.trascendencia.el_ultimo_horizonte"
+  },
+  "cataclysm_spellbooks:ignis_chestplate_elytra": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.ignis_chestplate_elytra",
+   "set": "set.trascendencia.ignis_el_herrero"
+  },
+  "cataclysm_spellbooks:ignis_chestplate": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.ignis_chestplate",
+   "set": "set.trascendencia.ignis_el_herrero"
+  },
+  "cataclysm_spellbooks:ignis_leggings": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.ignis_leggings",
+   "set": "set.trascendencia.ignis_el_herrero"
+  },
+  "spartancataclysm:cursium_longbow": {
+   "lore": "lore.trascendencia.spartancataclysm.cursium_longbow",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "spartancataclysm:cursium_heavy_crossbow": {
+   "lore": "lore.trascendencia.spartancataclysm.cursium_heavy_crossbow",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "spartancataclysm:cursium_boomerang": {
+   "lore": "lore.trascendencia.spartancataclysm.cursium_boomerang",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "cataclysm_spellbooks:cursium_mage_elytra": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.cursium_mage_elytra",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "cataclysm_spellbooks:cursium_mage_chestplate": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.cursium_mage_chestplate",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "cataclysm_spellbooks:cursium_mage_skirt": {
+   "lore": "lore.trascendencia.cataclysm_spellbooks.cursium_mage_skirt",
+   "set": "set.trascendencia.la_hechicera_maldita"
+  },
+  "eternal_starlight:starfire_crossbow": {
+   "lore": "lore.trascendencia.eternal_starlight.starfire_crossbow",
+   "set": "set.trascendencia.la_llama_estelar"
+  },
+  "eternal_starlight:starfire_scythe": {
+   "lore": "lore.trascendencia.eternal_starlight.starfire_scythe",
+   "set": "set.trascendencia.la_llama_estelar"
+  },
+  "eternal_starlight:starfire_axe": {
+   "lore": "lore.trascendencia.eternal_starlight.starfire_axe",
+   "set": "set.trascendencia.la_llama_estelar"
+  },
+  "eternal_starlight:starfire_hammer": {
+   "lore": "lore.trascendencia.eternal_starlight.starfire_hammer",
+   "set": "set.trascendencia.la_llama_estelar"
+  },
+  "avaritia:crystal_shovel": {
+   "lore": "lore.trascendencia.avaritia.crystal_shovel",
+   "set": "set.trascendencia.la_matriz_cantora"
+  },
+  "voidscape:ichor_bow": {
+   "lore": "lore.trascendencia.voidscape.ichor_bow",
+   "set": "set.trascendencia.la_sangre_dorada"
+  },
+  "voidscape:ichor_xbow": {
+   "lore": "lore.trascendencia.voidscape.ichor_xbow",
+   "set": "set.trascendencia.la_sangre_dorada"
+  },
+  "voidscape:ichor_sword": {
+   "lore": "lore.trascendencia.voidscape.ichor_sword",
+   "set": "set.trascendencia.la_sangre_dorada"
+  },
+  "mysticalagriculture:tertium_hoe": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_hoe",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_boots": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_boots",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_fishing_rod": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_fishing_rod",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_chestplate": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_chestplate",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_leggings": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_leggings",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_axe": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_axe",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_shovel": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_shovel",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_pickaxe": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_pickaxe",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_shears": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_shears",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "mysticalagriculture:tertium_helmet": {
+   "lore": "lore.trascendencia.mysticalagriculture.tertium_helmet",
+   "set": "set.trascendencia.la_tercera_cosecha"
+  },
+  "eternal_starlight:unrealium_crossbow": {
+   "lore": "lore.trascendencia.eternal_starlight.unrealium_crossbow",
+   "set": "set.trascendencia.lo_que_no_existe"
+  },
+  "eternal_starlight:unrealium_axe": {
+   "lore": "lore.trascendencia.eternal_starlight.unrealium_axe",
+   "set": "set.trascendencia.lo_que_no_existe"
+  },
+  "eternal_starlight:unrealium_sword": {
+   "lore": "lore.trascendencia.eternal_starlight.unrealium_sword",
+   "set": "set.trascendencia.lo_que_no_existe"
+  },
+  "eternal_starlight:unrealium_sickle": {
+   "lore": "lore.trascendencia.eternal_starlight.unrealium_sickle",
+   "set": "set.trascendencia.lo_que_no_existe"
+  },
+  "terramity:supercharged_speed_ring": {
+   "lore": "lore.trascendencia.terramity.supercharged_speed_ring"
+  },
+  "soulsweapons:simons_bowblade": {
+   "lore": "lore.trascendencia.soulsweapons.simons_bowblade"
+  },
+  "eternal_starlight:wilted_crossbow": {
+   "lore": "lore.trascendencia.eternal_starlight.wilted_crossbow"
+  },
+  "eternal_starlight:mechanical_crossbow": {
+   "lore": "lore.trascendencia.eternal_starlight.mechanical_crossbow"
+  },
+  "terramity:terawatt_bracers": {
+   "lore": "lore.trascendencia.terramity.terawatt_bracers"
+  },
+  "terramity:sacred_speed_bracelets": {
+   "lore": "lore.trascendencia.terramity.sacred_speed_bracelets"
+  },
+  "malum:glass_brooch": {
+   "lore": "lore.trascendencia.malum.glass_brooch"
+  },
+  "hazennstuff:grimoire_staff": {
+   "lore": "lore.trascendencia.hazennstuff.grimoire_staff"
+  },
+  "eternal_starlight:tear_bomb_minecart": {
+   "lore": "lore.trascendencia.eternal_starlight.tear_bomb_minecart"
+  },
+  "draconicevolution:wyvern_sword": {
+   "lore": "lore.trascendencia.draconicevolution.wyvern_sword"
+  },
+  "deeperdarker:warden_sword": {
+   "lore": "lore.trascendencia.deeperdarker.warden_sword"
+  },
+  "unusualend:bouncy_dagger": {
+   "lore": "lore.trascendencia.unusualend.bouncy_dagger"
+  },
+  "mahoutsukai:dagger": {
+   "lore": "lore.trascendencia.mahoutsukai.dagger"
+  },
+  "forbidden_arcanus:mystical_dagger": {
+   "lore": "lore.trascendencia.forbidden_arcanus.mystical_dagger"
+  },
+  "deeperdarker:resonarium_sword": {
+   "lore": "lore.trascendencia.deeperdarker.resonarium_sword"
+  },
+  "eternal_starlight:underminer": {
+   "lore": "lore.trascendencia.eternal_starlight.underminer"
+  },
+  "cataclysm:blazing_grips": {
+   "lore": "lore.trascendencia.cataclysm.blazing_grips"
+  },
+  "eternal_starlight:pungency_fruit_axe": {
+   "lore": "lore.trascendencia.eternal_starlight.pungency_fruit_axe"
+  },
+  "descendedangel:halo_t6": {
+   "lore": "lore.trascendencia.descendedangel.halo_t6"
+  },
+  "voidscape:titanite_sword": {
+   "lore": "lore.trascendencia.voidscape.titanite_sword"
+  },
+  "enigmaticaddons:disaster_sword": {
+   "lore": "lore.trascendencia.enigmaticaddons.disaster_sword"
+  },
+  "voidscape:corrupt_sword": {
+   "lore": "lore.trascendencia.voidscape.corrupt_sword"
+  },
+  "twilightdelight:teardrop_sword": {
+   "lore": "lore.trascendencia.twilightdelight.teardrop_sword"
+  },
+  "iss_magicfromtheeast:coins_sword": {
+   "lore": "lore.trascendencia.iss_magicfromtheeast.coins_sword"
+  },
+  "iss_magicfromtheeast:taiji_sword": {
+   "lore": "lore.trascendencia.iss_magicfromtheeast.taiji_sword"
+  },
+  "mahoutsukai:kodoku": {
+   "lore": "lore.trascendencia.mahoutsukai.kodoku"
+  },
+  "terramity:pump_action_shotgun": {
+   "lore": "lore.trascendencia.terramity.pump_action_shotgun"
+  },
+  "darkermagic:whisper_staff": {
+   "lore": "lore.trascendencia.darkermagic.whisper_staff"
+  },
+  "eternal_starlight:tear_bomb": {
+   "lore": "lore.trascendencia.eternal_starlight.tear_bomb"
+  },
+  "eternal_starlight:golem_steel_greatsword": {
+   "lore": "lore.trascendencia.eternal_starlight.golem_steel_greatsword"
+  },
+  "terramity:cyber_glasses": {
+   "lore": "lore.trascendencia.terramity.cyber_glasses"
+  },
+  "hazennstuff:draconic_splitter": {
+   "lore": "lore.trascendencia.hazennstuff.draconic_splitter"
+  },
+  "mekanism:free_runners_armored": {
+   "lore": "lore.trascendencia.mekanism.free_runners_armored"
+  },
+  "mekanism:free_runners": {
+   "lore": "lore.trascendencia.mekanism.free_runners"
+  },
+  "evolvedmekanism:noctis_rozuli_paxel": {
+   "lore": "lore.trascendencia.evolvedmekanism.noctis_rozuli_paxel"
+  },
+  "evolvedmekanism:better_gold_paxel": {
+   "lore": "lore.trascendencia.evolvedmekanism.better_gold_paxel"
+  },
+  "hazennstuff:ice_pike": {
+   "lore": "lore.trascendencia.hazennstuff.ice_pike"
+  },
+  "terramity:plaguebringer": {
+   "lore": "lore.trascendencia.terramity.plaguebringer"
+  },
+  "crystalix:crystalix_wand": {
+   "lore": "lore.trascendencia.crystalix.crystalix_wand"
+  },
+  "hazennstuff:provocation": {
+   "lore": "lore.trascendencia.hazennstuff.provocation"
+  },
+  "terramity:hellfire_flurry": {
+   "lore": "lore.trascendencia.terramity.hellfire_flurry"
+  },
+  "terramity:anti_material_rifle": {
+   "lore": "lore.trascendencia.terramity.anti_material_rifle"
+  },
+  "terramity:gaias_tempest": {
+   "lore": "lore.trascendencia.terramity.gaias_tempest"
+  },
+  "apprenticecodex:illuminate_stellar_staff": {
+   "lore": "lore.trascendencia.apprenticecodex.illuminate_stellar_staff"
+  },
+  "terramity:blasphemic_rapture": {
+   "lore": "lore.trascendencia.terramity.blasphemic_rapture"
+  },
+  "eternal_starlight:energy_boomerang": {
+   "lore": "lore.trascendencia.eternal_starlight.energy_boomerang"
+  }
+ }
+}

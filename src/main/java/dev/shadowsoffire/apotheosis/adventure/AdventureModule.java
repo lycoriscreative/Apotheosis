@@ -110,6 +110,7 @@ public class AdventureModule {
         MinecraftForge.EVENT_BUS.register(new AdventureEvents());
         MinecraftForge.EVENT_BUS.register(new BossEvents());
         MinecraftForge.EVENT_BUS.register(new ElementEvents());
+        MinecraftForge.EVENT_BUS.addListener(dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas::register);
         MinecraftForge.EVENT_BUS.addListener(this::reload);
         RarityRegistry.INSTANCE.registerToBus();
         AffixRegistry.INSTANCE.registerToBus();

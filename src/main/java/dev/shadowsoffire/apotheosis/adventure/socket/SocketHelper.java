@@ -44,7 +44,7 @@ public class SocketHelper {
      */
     public static int getSockets(ItemStack stack) {
         CompoundTag afxData = stack.getTagElement(AFFIX_DATA);
-        int sockets = afxData != null ? afxData.getInt(SOCKETS) : 0;
+        int sockets = (afxData != null ? afxData.getInt(SOCKETS) : 0) + dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas.baseSockets(stack);
         var event = new GetItemSocketsEvent(stack, sockets);
         MinecraftForge.EVENT_BUS.post(event);
         return event.getSockets();
@@ -58,6 +58,12 @@ public class SocketHelper {
      * @param stack   The stack being modified.
      * @param sockets The number of sockets.
      */
+    /** Trascendencia: solo las ranuras guardadas en el ítem, sin las de base por rareza. */
+    public static int getAddedSockets(ItemStack stack) {
+        CompoundTag afxData = stack.getTagElement(AFFIX_DATA);
+        return afxData != null ? afxData.getInt(SOCKETS) : 0;
+    }
+
     public static void setSockets(ItemStack stack, int sockets) {
         stack.getOrCreateTagElement(AFFIX_DATA).putInt(SOCKETS, sockets);
     }

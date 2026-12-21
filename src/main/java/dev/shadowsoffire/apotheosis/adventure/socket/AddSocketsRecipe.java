@@ -43,7 +43,8 @@ public class AddSocketsRecipe extends ApothSmithingRecipe implements ReactiveSmi
     public ItemStack assemble(Container pInv, RegistryAccess regs) {
         ItemStack out = pInv.getItem(BASE).copy();
         if (out.isEmpty()) return ItemStack.EMPTY;
-        int sockets = SocketHelper.getSockets(out) + 1;
+        // Trascendencia: las ranuras de base por rareza no se guardan; el sigilo suma una a las guardadas
+        int sockets = SocketHelper.getAddedSockets(out) + 1;
         SocketHelper.setSockets(out, sockets);
         return out;
     }

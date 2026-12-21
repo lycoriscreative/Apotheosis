@@ -60,6 +60,20 @@ public class GemRegistry extends WeightedDynamicRegistry<Gem> {
         return stack;
     }
 
+    /**
+     * Trascendencia: solo quedan las gemas propias (trascendencia/...). Las originales de Apotheosis, o las que
+     * otro mod o datapack agregue con esos nombres, no tienen textura en este fork y no forman parte del juego.
+     */
+    @Override
+    protected void onReload() {
+        java.util.List<ResourceLocation> drop = this.registry.keySet().stream().filter(k -> !k.getPath().startsWith("trascendencia/")).toList();
+        if (!drop.isEmpty()) {
+            drop.forEach(this.registry::remove);
+            AdventureModule.LOGGER.info("Trascendencia: {} gems outside trascendencia/ were left out: {}", drop.size(), drop);
+        }
+        super.onReload();
+    }
+
     @Override
     protected void validateItem(ResourceLocation key, Gem item) {
         super.validateItem(key, item);
