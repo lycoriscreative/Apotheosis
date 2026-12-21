@@ -1760,5 +1760,12 @@
     "category.trascendencia.construccion.camino_suelo": "Path & floor",
     "category.trascendencia.construccion.barandal": "Railing",
     "category.trascendencia.construccion.tejado": "Roof",
-    "category.trascendencia.herramientas.multiherramienta": "Multitool"
+    "category.trascendencia.herramientas.multiherramienta": "Multitool",
+    "trascendencia.calidad": "Quality: %s (%s/100)",
+    "trascendencia.calidad.rota": "Broken",
+    "trascendencia.calidad.desgastada": "Worn",
+    "trascendencia.calidad.usada": "Used",
+    "trascendencia.calidad.nueva": "New",
+    "trascendencia.calidad.perfecta": "Perfect",
+    "trascendencia.calidad.radiante": "Radiant"
 }

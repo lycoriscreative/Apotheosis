@@ -1377,5 +1377,12 @@
     "category.trascendencia.construccion.camino_suelo": "Camino y suelo",
     "category.trascendencia.construccion.barandal": "Barandal y baranda",
     "category.trascendencia.construccion.tejado": "Tejado",
-    "category.trascendencia.herramientas.multiherramienta": "Multiherramienta"
+    "category.trascendencia.herramientas.multiherramienta": "Multiherramienta",
+    "trascendencia.calidad": "Calidad: %s (%s/100)",
+    "trascendencia.calidad.rota": "Rota",
+    "trascendencia.calidad.desgastada": "Desgastada",
+    "trascendencia.calidad.usada": "Usada",
+    "trascendencia.calidad.nueva": "Nueva",
+    "trascendencia.calidad.perfecta": "Perfecta",
+    "trascendencia.calidad.radiante": "Radiante"
 }

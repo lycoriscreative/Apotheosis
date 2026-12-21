@@ -111,6 +111,8 @@ public class AdventureModule {
         MinecraftForge.EVENT_BUS.register(new BossEvents());
         MinecraftForge.EVENT_BUS.register(new ElementEvents());
         MinecraftForge.EVENT_BUS.addListener(dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas::register);
+        MinecraftForge.EVENT_BUS.addListener(dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad::register);
+        MinecraftForge.EVENT_BUS.register(dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad.INSTANCE);
         MinecraftForge.EVENT_BUS.addListener(this::reload);
         RarityRegistry.INSTANCE.registerToBus();
         AffixRegistry.INSTANCE.registerToBus();
@@ -172,6 +174,7 @@ public class AdventureModule {
             e.getForgeRegistry().register("affix_loot", AffixLootModifier.CODEC);
             e.getForgeRegistry().register("affix_conversion", AffixConvertLootModifier.CODEC);
             e.getForgeRegistry().register("affix_hook", AffixHookLootModifier.CODEC);
+            e.getForgeRegistry().register("calidad", dev.shadowsoffire.apotheosis.adventure.loot.CalidadLootModifier.CODEC);
         }
         if (e.getForgeRegistry() == (Object) ForgeRegistries.BIOME_MODIFIER_SERIALIZERS.get()) {
             e.getForgeRegistry().register("blacklist", BlacklistModifier.CODEC);

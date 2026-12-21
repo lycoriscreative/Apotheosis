@@ -44,7 +44,10 @@ public class SocketHelper {
      */
     public static int getSockets(ItemStack stack) {
         CompoundTag afxData = stack.getTagElement(AFFIX_DATA);
-        int sockets = (afxData != null ? afxData.getInt(SOCKETS) : 0) + dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas.baseSockets(stack);
+        // Trascendencia: las armas con calidad toman sus ranuras de base de la calidad (Radiante 8), no de la rareza.
+        int base = dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad.tiene(stack) ? dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad.ranuras(stack)
+            : dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas.baseSockets(stack);
+        int sockets = (afxData != null ? afxData.getInt(SOCKETS) : 0) + base;
         var event = new GetItemSocketsEvent(stack, sockets);
         MinecraftForge.EVENT_BUS.post(event);
         return event.getSockets();
