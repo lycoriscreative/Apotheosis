@@ -3,8 +3,6 @@ package dev.shadowsoffire.apotheosis.adventure.trascendencia.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
-
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TrascendenciaTooltip.PanelComponent;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TrascendenciaTooltip.PanelRenderer;
 import net.minecraft.client.Minecraft;
@@ -49,13 +47,13 @@ public class ComparePanels {
     @SubscribeEvent
     public static void key(ScreenEvent.KeyPressed.Pre e) {
         if (!(e.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
-        int key = e.getKeyCode();
-        if (key == GLFW.GLFW_KEY_ESCAPE && !first.isEmpty()) {
+        int key = e.getKeyCode(), scan = e.getScanCode();
+        if (TooltipKeys.pressed(TooltipKeys.EXIT, key, scan) && !first.isEmpty()) {
             clear();
             e.setCanceled(true);
             return;
         }
-        if ((key == GLFW.GLFW_KEY_LEFT_ALT || key == GLFW.GLFW_KEY_RIGHT_ALT) && !Screen.hasControlDown()) {
+        if (TooltipKeys.pressed(TooltipKeys.COMPARE, key, scan) && !TooltipKeys.compactHeld()) {
             Slot slot = screen.getSlotUnderMouse();
             if (slot == null || !slot.hasItem()) return;
             ItemStack stack = slot.getItem();
@@ -112,7 +110,7 @@ public class ComparePanels {
         gfx.pose().translate(0, 0, 400);
         if (!locked()) {
             // aviso: hay un ítem guardado esperando al segundo
-            Component msg = Component.translatable("tooltip.trascendencia.compare_waiting", first.getHoverName());
+            Component msg = Component.translatable("tooltip.trascendencia.compare_waiting", first.getHoverName(), TooltipKeys.name(TooltipKeys.COMPARE));
             int w = font.width(msg) + 12;
             gfx.fill(sw / 2 - w / 2, 4, sw / 2 + w / 2, 18, 0xC0000000);
             gfx.drawCenteredString(font, msg, sw / 2, 7, 0xFFE0E0E0);
@@ -128,13 +126,14 @@ public class ComparePanels {
             a.localScroll = scrollA;
             b.localScroll = scrollB;
             int wa = a.widthPx(), wb = b.widthPx();
-            int xa = Math.max(4, (sw - (wa + wb + 12)) / 2), xb = xa + wa + 12;
+            int gap = 24;
+            int xa = Math.max(6, (sw - (wa + wb + gap)) / 2), xb = xa + wa + gap;
             int y = m;
             a.renderImage(font, xa, y, gfx);
             b.renderImage(font, xb, y, gfx);
             rectA = new int[] { xa, y, wa, a.getHeight(), a.overflow() };
             rectB = new int[] { xb, y, wb, b.getHeight(), b.overflow() };
-            gfx.drawCenteredString(font, Component.translatable("tooltip.trascendencia.compare_exit"), sw / 2, sh - 10, 0xFF9A9A9A);
+            gfx.drawCenteredString(font, Component.translatable("tooltip.trascendencia.compare_exit", TooltipKeys.name(TooltipKeys.EXIT)), sw / 2, sh - 10, 0xFF9A9A9A);
         }
         gfx.pose().popPose();
     }

@@ -950,11 +950,16 @@
     "substat.trascendencia.life_steal.pct": "+%s%% de robo de vida",
     "substat.trascendencia.dodge.pct": "+%s%% de esquiva",
     "substat.trascendencia.healing.pct": "+%s%% de curación recibida",
-    "tooltip.trascendencia.scroll_hint": "Shift + rueda para ver más ▼",
+    "tooltip.trascendencia.scroll_hint": "%s + rueda para ver más ▼",
     "tooltip.trascendencia.scroll_hint_pinned": "Rueda para ver más ▼",
-    "tooltip.trascendencia.compare_waiting": "Comparando: %s · Alt sobre otro ítem",
-    "tooltip.trascendencia.compare_exit": "Esc para salir de la comparación",
+    "tooltip.trascendencia.compare_waiting": "Comparando: %s · %s sobre otro ítem",
+    "tooltip.trascendencia.compare_exit": "%s para salir de la comparación",
     "tooltip.trascendencia.durability": "DURABILIDAD",
     "tooltip.trascendencia.unbreakable": "Irrompible",
-    "tooltip.trascendencia.enchantments": "Encantamientos"
+    "tooltip.trascendencia.enchantments": "Encantamientos",
+    "key.categories.trascendencia": "Trascendencia: tooltip",
+    "key.trascendencia.tooltip_scroll": "Desplazar el tooltip (mantener + rueda)",
+    "key.trascendencia.tooltip_compact": "Vista mínima del tooltip (mantener)",
+    "key.trascendencia.tooltip_compare": "Comparar ítems",
+    "key.trascendencia.tooltip_exit": "Salir de la comparación"
 }

@@ -23,6 +23,7 @@ import com.mojang.datafixers.util.Either;
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.ComparePanels;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TooltipKeys;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.client.TrascendenciaTooltip;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
 import dev.shadowsoffire.apotheosis.adventure.Adventure.Menus;
@@ -164,6 +165,10 @@ public class AdventureModuleClient {
         public static void keys(RegisterKeyMappingsEvent e) {
             e.register(AdventureKeys.TOGGLE_RADIAL);
             e.register(AdventureKeys.WORLD_TIERS_ARENT_REAL);
+            e.register(TooltipKeys.SCROLL);
+            e.register(TooltipKeys.COMPACT);
+            e.register(TooltipKeys.COMPARE);
+            e.register(TooltipKeys.EXIT);
         }
 
         @SubscribeEvent

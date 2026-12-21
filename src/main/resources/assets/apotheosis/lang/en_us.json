@@ -1363,11 +1363,16 @@
     "substat.trascendencia.life_steal.pct": "+%s%% Life Steal",
     "substat.trascendencia.dodge.pct": "+%s%% Dodge Chance",
     "substat.trascendencia.healing.pct": "+%s%% Healing Received",
-    "tooltip.trascendencia.scroll_hint": "Shift + scroll for more ▼",
+    "tooltip.trascendencia.scroll_hint": "%s + scroll for more ▼",
     "tooltip.trascendencia.scroll_hint_pinned": "Scroll for more ▼",
-    "tooltip.trascendencia.compare_waiting": "Comparing: %s · Alt over another item",
-    "tooltip.trascendencia.compare_exit": "Esc to close the comparison",
+    "tooltip.trascendencia.compare_waiting": "Comparing: %s · %s over another item",
+    "tooltip.trascendencia.compare_exit": "%s to close the comparison",
     "tooltip.trascendencia.durability": "DURABILITY",
     "tooltip.trascendencia.unbreakable": "Unbreakable",
-    "tooltip.trascendencia.enchantments": "Enchantments"
+    "tooltip.trascendencia.enchantments": "Enchantments",
+    "key.categories.trascendencia": "Trascendencia: tooltip",
+    "key.trascendencia.tooltip_scroll": "Scroll the tooltip (hold + wheel)",
+    "key.trascendencia.tooltip_compact": "Compact tooltip (hold)",
+    "key.trascendencia.tooltip_compare": "Compare items",
+    "key.trascendencia.tooltip_exit": "Close the comparison"
 }

@@ -61,7 +61,7 @@ public class TrascendenciaTooltip {
     /** Solo equipo: armas, armaduras, herramientas y escudos. */
     public static boolean qualifies(ItemStack stack) {
         // Ctrl+Alt muestra el tooltip original de vanilla; con una comparación abierta no hay tooltip suelto
-        return isGear(stack) && !(Screen.hasAltDown() && Screen.hasControlDown()) && !ComparePanels.locked();
+        return isGear(stack) && !(TooltipKeys.compareHeld() && TooltipKeys.compactHeld()) && !ComparePanels.locked();
     }
 
     public static boolean isGear(ItemStack stack) {
@@ -89,7 +89,7 @@ public class TrascendenciaTooltip {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void wheel(ScreenEvent.MouseScrolled.Pre e) {
-        if (ComparePanels.locked() || !Screen.hasShiftDown() || maxScroll <= 0 || Util.getMillis() - lastRender > 150) return;
+        if (ComparePanels.locked() || !TooltipKeys.scrollHeld() || maxScroll <= 0 || Util.getMillis() - lastRender > 150) return;
         scroll = Mth.clamp(scroll - (int) Math.signum(e.getScrollDelta()) * 14, 0, maxScroll);
         e.setCanceled(true);
     }
@@ -168,7 +168,8 @@ public class TrascendenciaTooltip {
         private Component durText;
         /** Fracción de durabilidad restante; -1 si es irrompible. */
         private float durFrac;
-        static final int DUR_H = 14;
+        /** Alto del bloque de durabilidad en la columna derecha. */
+        static final int DUR_COL_H = 62;
 
         /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
         record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
@@ -340,7 +341,7 @@ public class TrascendenciaTooltip {
                 bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12 + (pinned ? 22 : 0);
             }
             this.leftWidth = Math.max(Math.max(widest, bigW), 140);
-            int bodyW = this.leftWidth + (this.gems.isEmpty() ? 0 : 10 + GEM_COL);
+            int bodyW = this.leftWidth + 10 + GEM_COL;
             int headW = Math.max(this.font.width(this.name) + 16, this.banner == null ? 0 : (int) (this.font.width(this.banner) * 0.75F) + 30);
             this.width = PAD * 2 + Math.max(bodyW, headW);
 
@@ -350,16 +351,19 @@ public class TrascendenciaTooltip {
             if (!this.chips.isEmpty()) hh += 12;
             this.headerHeight = hh + 6;
 
-            int left = (this.bigNumbers.isEmpty() ? 0 : 24) + DUR_H + this.rows.size() * LINE;
+            int left = (this.bigNumbers.isEmpty() ? 0 : 24) + this.rows.size() * LINE;
+            // columna derecha: gemas (si hay) y siempre la durabilidad
             int right = 0;
             if (!this.gems.isEmpty()) {
                 right = 10;
                 for (GemCell g : this.gems)
                     right += g.height();
+                right += 4;
             }
+            right += DUR_COL_H;
             this.bodyHeight = Math.max(left, right);
 
-            this.compact = !pinned && Screen.hasControlDown() && !Screen.hasAltDown();
+            this.compact = !pinned && TooltipKeys.compactHeld() && !TooltipKeys.compareHeld();
             if (this.compact) {
                 int nameW = this.font.width(this.name);
                 int gemsW = this.gems.size() * 18;
@@ -370,7 +374,8 @@ public class TrascendenciaTooltip {
             else {
                 this.compactWidth = 0;
                 this.fullHeight = PAD + this.headerHeight + this.bodyHeight + PAD + 6;
-                this.visibleHeight = Math.min(this.fullHeight, Math.max(60, maxHeight));
+                // en la comparación el tooltip ocupa todo el alto disponible; suelto, solo lo que necesita
+                this.visibleHeight = pinned ? Math.max(60, maxHeight) : Math.min(this.fullHeight, Math.max(60, maxHeight));
                 if (pinned) {
                     // nada: la comparación lleva su propio desplazamiento
                 }
@@ -450,8 +455,9 @@ public class TrascendenciaTooltip {
                 gfx.fill(x0 + w - 6, by, x0 + w - 3, by + bar, 0xCC000000 | Frame.lighten(this.color, 0.3F));
                 if (off < max) {
                     gfx.fillGradient(x0 + 2, y0 + h - 18, x0 + w - 2, y0 + h - 3, 0x00000000, 0xE0000000);
-                    String hint = this.pinned ? "tooltip.trascendencia.scroll_hint_pinned" : "tooltip.trascendencia.scroll_hint";
-                    small(gfx, Component.translatable(hint), x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
+                    Component hint = this.pinned ? Component.translatable("tooltip.trascendencia.scroll_hint_pinned")
+                        : Component.translatable("tooltip.trascendencia.scroll_hint", TooltipKeys.name(TooltipKeys.SCROLL));
+                    small(gfx, hint, x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
                 }
             }
         }
@@ -561,20 +567,7 @@ public class TrascendenciaTooltip {
                 }
                 ly += 24;
             }
-            // durabilidad
-            small(gfx, Component.translatable("tooltip.trascendencia.durability"), lx, ly + 1, 0xFF8A8A8A, 0.75F, false);
-            int dx = lx + (int) (font.width(Component.translatable("tooltip.trascendencia.durability")) * 0.75F) + 5;
-            if (this.durFrac < 0) {
-                gfx.drawString(font, this.durText, dx, ly - 1, 0xFF9FD8FF, true);
-            }
-            else {
-                int bw = 50;
-                int col = this.durFrac > 0.5F ? 0xFF55DD55 : this.durFrac > 0.2F ? 0xFFE0C040 : 0xFFE05050;
-                gfx.fill(dx, ly + 2, dx + bw, ly + 5, 0xFF202020);
-                gfx.fill(dx, ly + 2, dx + Math.round(bw * this.durFrac), ly + 5, col);
-                small(gfx, this.durText, dx + bw + 5, ly + 1, 0xFFD0D0D0, 0.75F, false);
-            }
-            ly += DUR_H;
+
             for (Row r : this.rows) {
                 int tx = r.indent() ? lx + 11 : lx;
                 if (r.icon() != null) {
@@ -592,10 +585,11 @@ public class TrascendenciaTooltip {
                 ly += LINE;
             }
 
-            // columna derecha: gemas
+            // columna derecha: gemas y durabilidad
+            int gx = x0 + PAD + this.leftWidth + 10;
+            int gy = y;
+            gfx.fill(gx - 5, y, gx - 4, y + this.bodyHeight, 0x1AFFFFFF);
             if (!this.gems.isEmpty()) {
-                int gx = x0 + PAD + this.leftWidth + 10;
-                int gy = y;
                 small(gfx, Component.translatable("tooltip.trascendencia.gems"), gx + GEM_COL / 2, gy, 0xFF8A8A8A, 0.75F, true);
                 gy += 10;
                 for (GemCell g : this.gems) {
@@ -618,7 +612,31 @@ public class TrascendenciaTooltip {
                     }
                     gy += g.height();
                 }
+                gy += 4;
             }
+            this.renderDurability(font, gx, gy, gfx);
+        }
+
+        /** Durabilidad en columna: barra vertical con el número, o ∞ en cian si es irrompible. */
+        private void renderDurability(Font font, int gx, int gy, GuiGraphics gfx) {
+            int cx = gx + GEM_COL / 2;
+            small(gfx, Component.translatable("tooltip.trascendencia.durability"), cx, gy, 0xFF8A8A8A, 0.75F, true);
+            gy += 9;
+            if (this.durFrac < 0) {
+                gfx.pose().pushPose();
+                gfx.pose().translate(cx - font.width("∞"), gy + 4, 0);
+                gfx.pose().scale(2F, 2F, 1);
+                gfx.drawString(font, "∞", 0, 0, 0xFF6FE7FF, true);
+                gfx.pose().popPose();
+                small(gfx, this.durText, cx, gy + 28, 0xFF6FE7FF, 0.75F, true);
+                return;
+            }
+            int bh = 34, bw = 6;
+            int col = this.durFrac > 0.5F ? 0xFF55DD55 : this.durFrac > 0.2F ? 0xFFE0C040 : 0xFFE05050;
+            gfx.fill(cx - bw / 2 - 1, gy - 1, cx + bw / 2 + 1, gy + bh + 1, 0xFF101010);
+            int fillH = Math.round(bh * this.durFrac);
+            gfx.fill(cx - bw / 2, gy + bh - fillH, cx + bw / 2, gy + bh, col);
+            small(gfx, this.durText, cx, gy + bh + 4, 0xFFD0D0D0, 0.75F, true);
         }
 
         Double bigValue(String label) {
