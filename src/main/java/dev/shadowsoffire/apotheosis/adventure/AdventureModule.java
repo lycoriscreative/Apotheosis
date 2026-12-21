@@ -102,6 +102,8 @@ public class AdventureModule {
     public void preInit(ApotheosisConstruction e) {
         ObfuscationReflectionHelper.setPrivateValue(RangedAttribute.class, (RangedAttribute) Attributes.ARMOR, 200D, "f_22308_");
         ObfuscationReflectionHelper.setPrivateValue(RangedAttribute.class, (RangedAttribute) Attributes.ARMOR_TOUGHNESS, 100D, "f_22308_");
+        // Trascendencia: los daños de la curva llegan a millones; el tope real lo pone Apothic Attributes (Max Damage).
+        ObfuscationReflectionHelper.setPrivateValue(RangedAttribute.class, (RangedAttribute) Attributes.ATTACK_DAMAGE, 2.0E9D, "f_22308_");
     }
 
     @SubscribeEvent
@@ -113,6 +115,11 @@ public class AdventureModule {
         MinecraftForge.EVENT_BUS.addListener(dev.shadowsoffire.apotheosis.adventure.trascendencia.EquipoRarezas::register);
         MinecraftForge.EVENT_BUS.addListener(dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad::register);
         MinecraftForge.EVENT_BUS.register(dev.shadowsoffire.apotheosis.adventure.trascendencia.Calidad.INSTANCE);
+        // Trascendencia: el multiplicador de flechas tiene que poder llegar a la escala de la curva
+        e.enqueueWork(() -> {
+            var flecha = ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("attributeslib", "arrow_damage"));
+            if (flecha instanceof RangedAttribute ra) ObfuscationReflectionHelper.setPrivateValue(RangedAttribute.class, ra, 2.0E9D, "f_22308_");
+        });
         MinecraftForge.EVENT_BUS.addListener(this::reload);
         RarityRegistry.INSTANCE.registerToBus();
         AffixRegistry.INSTANCE.registerToBus();

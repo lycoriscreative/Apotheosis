@@ -64,6 +64,12 @@ public final class Calidad extends SimpleJsonResourceReloadListener {
     static final UUID UUID_EXTRA = UUID.fromString("6f6c8a3e-9b1d-4c52-a7e2-1d3b5c7e9a10");
 
     private static Set<Item> armas = Set.of();
+    /** Daño base de cada arma (curva de rango1.py): por golpe, o por flecha en arcos y ballestas. */
+    private static Map<Item, Double> danoGolpe = Map.of(), danoFlecha = Map.of();
+    static final UUID UUID_BASE_DANO = UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF");
+    static final UUID UUID_BASE_FLECHA = UUID.fromString("6f6c8a3e-9b1d-4c52-a7e2-1d3b5c7e9a03");
+    /** Daño de una flecha vanilla a tensado completo, para pasar el daño de la tabla a multiplicador. */
+    static final double FLECHA_VANILLA = 6.0;
 
     private Calidad() {
         super(new Gson(), "trascendencia");
@@ -84,7 +90,19 @@ public final class Calidad extends SimpleJsonResourceReloadListener {
             }
         }
         armas = s;
-        AdventureModule.LOGGER.info("Trascendencia: {} weapons with quality", s.size());
+        Map<Item, Double> g = new java.util.HashMap<>(), f = new java.util.HashMap<>();
+        JsonElement dn = files.get(new ResourceLocation("apotheosis", "danos"));
+        if (dn != null) {
+            for (Map.Entry<String, JsonElement> en : dn.getAsJsonObject().getAsJsonObject("armas").entrySet()) {
+                ResourceLocation rl = ResourceLocation.tryParse(en.getKey());
+                if (rl == null || !ForgeRegistries.ITEMS.containsKey(rl)) continue;
+                var arr = en.getValue().getAsJsonArray();
+                (arr.get(1).getAsString().equals("flecha") ? f : g).put(ForgeRegistries.ITEMS.getValue(rl), arr.get(0).getAsDouble());
+            }
+        }
+        danoGolpe = g;
+        danoFlecha = f;
+        AdventureModule.LOGGER.info("Trascendencia: {} weapons with quality, {} melee and {} ranged base damages", s.size(), g.size(), f.size());
     }
 
     public static boolean esArma(ItemStack stack) {
@@ -161,6 +179,24 @@ public final class Calidad extends SimpleJsonResourceReloadListener {
             case 3 -> ALObjects.Attributes.ARMOR_PIERCE.get();
             default -> Attributes.ATTACK_SPEED;
         };
+    }
+
+    /** Pone el daño base de la tabla en lugar del que trae el mod. Va antes que todo lo demás (calidad, afijos, gemas). */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void danoBase(ItemAttributeModifierEvent e) {
+        if (e.getSlotType() != EquipmentSlot.MAINHAND || e.getItemStack().isEmpty()) return;
+        Item it = e.getItemStack().getItem();
+        Double g = danoGolpe.get(it);
+        if (g != null) {
+            e.removeAttribute(Attributes.ATTACK_DAMAGE);
+            // el jugador ya pega 1 sin arma: el arma suma el resto
+            e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(UUID_BASE_DANO, "Trascendencia daño base", g - 1, Operation.ADDITION));
+        }
+        Double f = danoFlecha.get(it);
+        if (f != null) {
+            Attribute flecha = ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("attributeslib", "arrow_damage"));
+            if (flecha != null) e.addModifier(flecha, new AttributeModifier(UUID_BASE_FLECHA, "Trascendencia daño base", f / FLECHA_VANILLA - 1, Operation.MULTIPLY_TOTAL));
+        }
     }
 
     @SubscribeEvent
