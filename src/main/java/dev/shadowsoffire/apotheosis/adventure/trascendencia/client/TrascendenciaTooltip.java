@@ -168,8 +168,8 @@ public class TrascendenciaTooltip {
         private Component durText;
         /** Fracción de durabilidad restante; -1 si es irrompible. */
         private float durFrac;
-        /** Alto del bloque de durabilidad en la columna derecha. */
-        static final int DUR_COL_H = 62;
+        /** Ancho reservado a la derecha para la línea de durabilidad. */
+        static final int DUR_W = 8;
 
         /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
         record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
@@ -341,7 +341,7 @@ public class TrascendenciaTooltip {
                 bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12 + (pinned ? 22 : 0);
             }
             this.leftWidth = Math.max(Math.max(widest, bigW), 140);
-            int bodyW = this.leftWidth + 10 + GEM_COL;
+            int bodyW = this.leftWidth + (this.gems.isEmpty() ? 0 : 10 + GEM_COL) + DUR_W;
             int headW = Math.max(this.font.width(this.name) + 16, this.banner == null ? 0 : (int) (this.font.width(this.banner) * 0.75F) + 30);
             this.width = PAD * 2 + Math.max(bodyW, headW);
 
@@ -358,9 +358,7 @@ public class TrascendenciaTooltip {
                 right = 10;
                 for (GemCell g : this.gems)
                     right += g.height();
-                right += 4;
             }
-            right += DUR_COL_H;
             this.bodyHeight = Math.max(left, right);
 
             this.compact = !pinned && TooltipKeys.compactHeld() && !TooltipKeys.compareHeld();
@@ -446,6 +444,7 @@ public class TrascendenciaTooltip {
             gfx.enableScissor(x0 + 2, y0 + 3, x0 + w - 2, y0 + h - 3);
             this.renderContent(font, x0, y0 - off, gfx);
             gfx.disableScissor();
+            this.renderDurabilityLine(x0, y0, w, h, gfx);
             if (max > 0) {
                 // barra de desplazamiento y aviso
                 int track = h - 12;
@@ -588,8 +587,8 @@ public class TrascendenciaTooltip {
             // columna derecha: gemas y durabilidad
             int gx = x0 + PAD + this.leftWidth + 10;
             int gy = y;
-            gfx.fill(gx - 5, y, gx - 4, y + this.bodyHeight, 0x1AFFFFFF);
             if (!this.gems.isEmpty()) {
+                gfx.fill(gx - 5, y, gx - 4, y + this.bodyHeight, 0x1AFFFFFF);
                 small(gfx, Component.translatable("tooltip.trascendencia.gems"), gx + GEM_COL / 2, gy, 0xFF8A8A8A, 0.75F, true);
                 gy += 10;
                 for (GemCell g : this.gems) {
@@ -614,29 +613,27 @@ public class TrascendenciaTooltip {
                 }
                 gy += 4;
             }
-            this.renderDurability(font, gx, gy, gfx);
         }
 
-        /** Durabilidad en columna: barra vertical con el número, o ∞ en cian si es irrompible. */
-        private void renderDurability(Font font, int gx, int gy, GuiGraphics gfx) {
-            int cx = gx + GEM_COL / 2;
-            small(gfx, Component.translatable("tooltip.trascendencia.durability"), cx, gy, 0xFF8A8A8A, 0.75F, true);
-            gy += 9;
+        /**
+         * Línea de durabilidad: su propia columna pegada al borde derecho, de arriba a abajo del marco.
+         * Se vacía desde arriba y pasa de verde a amarillo a rojo; si es irrompible queda llena en cian.
+         */
+        private void renderDurabilityLine(int x0, int y0, int w, int h, GuiGraphics gfx) {
+            int x = x0 + w - 11, top = y0 + 6, bottom = y0 + h - 6, lw = 3;
+            gfx.fill(x, top, x + lw, bottom, 0xFF151515);
             if (this.durFrac < 0) {
-                gfx.pose().pushPose();
-                gfx.pose().translate(cx - font.width("∞"), gy + 4, 0);
-                gfx.pose().scale(2F, 2F, 1);
-                gfx.drawString(font, "∞", 0, 0, 0xFF6FE7FF, true);
-                gfx.pose().popPose();
-                small(gfx, this.durText, cx, gy + 28, 0xFF6FE7FF, 0.75F, true);
+                gfx.fill(x, top, x + lw, bottom, 0xFF6FE7FF);
                 return;
             }
-            int bh = 34, bw = 6;
-            int col = this.durFrac > 0.5F ? 0xFF55DD55 : this.durFrac > 0.2F ? 0xFFE0C040 : 0xFFE05050;
-            gfx.fill(cx - bw / 2 - 1, gy - 1, cx + bw / 2 + 1, gy + bh + 1, 0xFF101010);
-            int fillH = Math.round(bh * this.durFrac);
-            gfx.fill(cx - bw / 2, gy + bh - fillH, cx + bw / 2, gy + bh, col);
-            small(gfx, this.durText, cx, gy + bh + 4, 0xFFD0D0D0, 0.75F, true);
+            float f = Mth.clamp(this.durFrac, 0, 1);
+            int col = f > 0.5F ? lerp(0xE0C040, 0x55DD55, (f - 0.5F) * 2) : lerp(0xE05050, 0xE0C040, f * 2);
+            int fillTop = bottom - Math.round((bottom - top) * f);
+            gfx.fill(x, fillTop, x + lw, bottom, 0xFF000000 | col);
+        }
+
+        private static int lerp(int a, int b, float t) {
+            return Frame.mix(a, b, t);
         }
 
         Double bigValue(String label) {
