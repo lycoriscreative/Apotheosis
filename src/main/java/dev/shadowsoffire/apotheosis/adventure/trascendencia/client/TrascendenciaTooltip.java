@@ -108,7 +108,9 @@ public class TrascendenciaTooltip {
     /** Dibuja el panel nosotros mismos para ubicarlo dentro de los márgenes de la pantalla. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void place(RenderTooltipEvent.Pre e) {
-        if (e.getComponents().size() != 1 || !(e.getComponents().get(0) instanceof PanelRenderer pr)) return;
+        if (e.getComponents().size() != 1) return;
+        ClientTooltipComponent pr = e.getComponents().get(0);
+        if (!(pr instanceof PanelRenderer) && !(pr instanceof GeneralTooltip.GeneralRenderer)) return;
         int sw = e.getScreenWidth(), sh = e.getScreenHeight();
         int w = pr.getWidth(e.getFont()), h = pr.getHeight();
         int m = margin(sh);
@@ -198,6 +200,13 @@ public class TrascendenciaTooltip {
                 this.color = rar.get().getColor().getValue();
                 this.banner = Component.literal(rar.get().toComponent().getString().toUpperCase());
             }
+            else if (RangosData.get(this.stack) != null) {
+                // sin rareza de Apotheosis: la del catálogo (las 9 rarezas del pack)
+                RangosData.Entry re = RangosData.get(this.stack);
+                this.tier = RangosData.frameTier(re);
+                this.color = RangosData.color(re);
+                this.banner = Component.literal(RangosData.rarityName(re).getString().toUpperCase());
+            }
             else {
                 this.tier = this.stack.getRarity().ordinal();
                 Integer c = this.stack.getRarity().color.getColor();
@@ -207,7 +216,9 @@ public class TrascendenciaTooltip {
 
             this.name = lines.isEmpty() ? this.stack.getHoverName() : lines.get(0);
             LootCategory cat = LootCategory.forItem(this.stack);
-            this.subtitle = Component.translatable(cat.getDescId());
+            RangosData.Entry rango = RangosData.get(this.stack);
+            this.subtitle = rango == null ? Component.translatable(cat.getDescId())
+                : Component.empty().append(Component.translatable(cat.getDescId())).append(" · ").append(RangosData.rank(rango));
 
             // Números grandes
             if (cat.isWeapon() || cat.isRanged() || cat == LootCategory.PICKAXE || cat == LootCategory.SHOVEL) {
