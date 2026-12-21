@@ -18,6 +18,7 @@ import dev.shadowsoffire.apotheosis.adventure.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.TrascendenciaObjects.Element;
 import dev.shadowsoffire.attributeslib.api.ALObjects;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,6 +30,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -37,12 +39,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderTooltipEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * El tooltip de Trascendencia para el equipo: marco por rareza, nombre centrado, números grandes,
  * líneas con ícono de elemento y, a la derecha, las gemas reales con su calidad y lo que suman.
+ * Shift + rueda desplaza el contenido cuando no entra en la pantalla; Ctrl muestra una versión mínima.
  * Con Alt apretado se ve el tooltip original.
  */
 public class TrascendenciaTooltip {
@@ -65,6 +69,19 @@ public class TrascendenciaTooltip {
         }
         e.getTooltipElements().clear();
         e.getTooltipElements().add(Either.right(new PanelComponent(stack, lines)));
+    }
+
+    // Desplazamiento con Shift + rueda: un solo tooltip visible a la vez
+    static int scroll = 0;
+    static int maxScroll = 0;
+    static ItemStack scrollStack = ItemStack.EMPTY;
+    static long lastRender = 0;
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void wheel(ScreenEvent.MouseScrolled.Pre e) {
+        if (!Screen.hasShiftDown() || maxScroll <= 0 || Util.getMillis() - lastRender > 150) return;
+        scroll = Mth.clamp(scroll - (int) Math.signum(e.getScrollDelta()) * 14, 0, maxScroll);
+        e.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -100,6 +117,10 @@ public class TrascendenciaTooltip {
         private final int width;
         private final int headerHeight;
         private final int bodyHeight;
+        /** Ctrl: versión mínima con nombre, rareza, números grandes y gemas en fila. */
+        private final boolean compact;
+        private final int fullHeight;
+        private final int visibleHeight;
 
         /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
         record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
@@ -241,6 +262,33 @@ public class TrascendenciaTooltip {
                     right += g.height();
             }
             this.bodyHeight = Math.max(left, right);
+
+            this.compact = Screen.hasControlDown();
+            if (this.compact) {
+                int nameW = this.font.width(this.name);
+                int gemsW = this.gems.size() * 18;
+                this.compactWidth = PAD * 2 + Math.max(Math.max(nameW, bigW), Math.max(gemsW, (int) (this.font.width(this.compactSubtitle()) * 0.75F)));
+                this.fullHeight = PAD + 11 + 9 + (this.bigNumbers.isEmpty() ? 0 : 24) + (this.gems.isEmpty() ? 0 : 18) + PAD - 2;
+                this.visibleHeight = this.fullHeight;
+            }
+            else {
+                this.compactWidth = 0;
+                this.fullHeight = PAD + this.headerHeight + this.bodyHeight + PAD + 6;
+                int screenH = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+                this.visibleHeight = Math.min(this.fullHeight, Math.max(60, screenH - 16));
+                if (!ItemStack.matches(this.stack, scrollStack)) {
+                    scrollStack = this.stack.copy();
+                    scroll = 0;
+                }
+                maxScroll = this.fullHeight - this.visibleHeight;
+                scroll = Mth.clamp(scroll, 0, Math.max(0, maxScroll));
+            }
+        }
+
+        private final int compactWidth;
+
+        private Component compactSubtitle() {
+            return this.banner == null ? this.subtitle : Component.empty().append(this.banner).append(" · ").append(this.subtitle);
         }
 
         private double value(EquipmentSlot slot, Attribute attr, double base) {
@@ -260,12 +308,12 @@ public class TrascendenciaTooltip {
 
         @Override
         public int getHeight() {
-            return PAD + this.headerHeight + this.bodyHeight + PAD;
+            return this.visibleHeight;
         }
 
         @Override
         public int getWidth(Font font) {
-            return this.width;
+            return this.compact ? this.compactWidth : this.width;
         }
 
         @Override
@@ -273,8 +321,70 @@ public class TrascendenciaTooltip {
 
         @Override
         public void renderImage(Font font, int x0, int y0, GuiGraphics gfx) {
-            int w = this.width, h = this.getHeight();
+            lastRender = Util.getMillis();
+            if (this.compact) {
+                this.renderCompact(font, x0, y0, gfx);
+                return;
+            }
+            int w = this.width, h = this.visibleHeight;
             Frame.draw(gfx, x0, y0, w, h, this.color, this.tier);
+            int off = maxScroll > 0 ? scroll : 0;
+            gfx.enableScissor(x0 + 2, y0 + 3, x0 + w - 2, y0 + h - 3);
+            this.renderContent(font, x0, y0 - off, gfx);
+            gfx.disableScissor();
+            if (maxScroll > 0) {
+                // barra de desplazamiento y aviso
+                int track = h - 12;
+                int bar = Math.max(10, track * h / this.fullHeight);
+                int by = y0 + 6 + (int) ((track - bar) * (off / (float) maxScroll));
+                gfx.fill(x0 + w - 5, y0 + 6, x0 + w - 4, y0 + h - 6, 0x33FFFFFF);
+                gfx.fill(x0 + w - 6, by, x0 + w - 3, by + bar, 0xCC000000 | Frame.lighten(this.color, 0.3F));
+                if (off < maxScroll) {
+                    gfx.fillGradient(x0 + 2, y0 + h - 18, x0 + w - 2, y0 + h - 3, 0x00000000, 0xE0000000);
+                    small(gfx, Component.translatable("tooltip.trascendencia.scroll_hint"), x0 + w / 2, y0 + h - 10, 0xFFB0B0B0, 0.75F, true);
+                }
+            }
+        }
+
+        private void renderCompact(Font font, int x0, int y0, GuiGraphics gfx) {
+            int w = this.compactWidth, h = this.visibleHeight;
+            Frame.draw(gfx, x0, y0, w, h, this.color, Math.min(this.tier, 3));
+            int cx = x0 + w / 2;
+            int y = y0 + PAD;
+            FormattedCharSequence nameSeq = net.minecraft.locale.Language.getInstance().getVisualOrder(this.name);
+            gfx.drawString(font, nameSeq, cx - font.width(nameSeq) / 2, y, 0xFFFFFFFF, true);
+            y += 11;
+            small(gfx, this.compactSubtitle(), cx, y, 0xFF000000 | Frame.lighten(this.color, 0.35F), 0.75F, true);
+            y += 9;
+            if (!this.bigNumbers.isEmpty()) {
+                int total = 0;
+                for (String[] b : this.bigNumbers)
+                    total += (int) Math.max(font.width(b[0]) * 0.75F, font.width(b[1]) * 1.5F) + 12;
+                int bx = cx - (total - 12) / 2;
+                for (String[] b : this.bigNumbers) {
+                    small(gfx, Component.literal(b[0]), bx, y, 0xFF8A8A8A, 0.75F, false);
+                    gfx.pose().pushPose();
+                    gfx.pose().translate(bx, y + 8, 0);
+                    gfx.pose().scale(1.5F, 1.5F, 1);
+                    gfx.drawString(font, b[1], 0, 0, 0xFF000000 | Integer.parseInt(b[2], 16), true);
+                    gfx.pose().popPose();
+                    bx += (int) Math.max(font.width(b[0]) * 0.75F, font.width(b[1]) * 1.5F) + 12;
+                }
+                y += 24;
+            }
+            if (!this.gems.isEmpty()) {
+                int gx = cx - this.gems.size() * 18 / 2 + 1;
+                for (GemCell g : this.gems) {
+                    if (g.inst() != null) gfx.renderFakeItem(g.inst().gemStack(), gx, y);
+                    else Frame.emptySocket(gfx, gx, y);
+                    gx += 18;
+                }
+            }
+        }
+
+        /** Todo el contenido del tooltip completo; se dibuja desplazado y recortado al marco. */
+        private void renderContent(Font font, int x0, int y0, GuiGraphics gfx) {
+            int w = this.width;
 
             int cx = x0 + w / 2;
             int y = y0 + PAD;

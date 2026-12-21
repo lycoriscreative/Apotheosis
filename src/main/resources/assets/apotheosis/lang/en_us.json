@@ -1362,5 +1362,6 @@
     "substat.trascendencia.attack_speed.pct": "+%s%% Attack Speed",
     "substat.trascendencia.life_steal.pct": "+%s%% Life Steal",
     "substat.trascendencia.dodge.pct": "+%s%% Dodge Chance",
-    "substat.trascendencia.healing.pct": "+%s%% Healing Received"
+    "substat.trascendencia.healing.pct": "+%s%% Healing Received",
+    "tooltip.trascendencia.scroll_hint": "Shift + scroll for more ▼"
 }

@@ -949,5 +949,6 @@
     "substat.trascendencia.attack_speed.pct": "+%s%% de velocidad de ataque",
     "substat.trascendencia.life_steal.pct": "+%s%% de robo de vida",
     "substat.trascendencia.dodge.pct": "+%s%% de esquiva",
-    "substat.trascendencia.healing.pct": "+%s%% de curación recibida"
+    "substat.trascendencia.healing.pct": "+%s%% de curación recibida",
+    "tooltip.trascendencia.scroll_hint": "Shift + rueda para ver más ▼"
 }
