@@ -1,5 +1,6 @@
 package dev.shadowsoffire.apotheosis.adventure.socket.gem;
 
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -50,6 +51,12 @@ public class GemItem extends Item implements ITabFiller {
             return;
         }
         inst.gem().get().addInformation(pStack, inst.rarity().get(), tooltip::add);
+        // Trascendencia: subestadísticas de la gema
+        List<Component> subs = Substats.describe(pStack);
+        if (!subs.isEmpty()) {
+            tooltip.add(Component.translatable("tooltip.trascendencia.substats").withStyle(ChatFormatting.DARK_AQUA));
+            subs.forEach(c -> tooltip.add(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY).append(c)));
+        }
         // Trascendencia: línea de historia de la gema, si el idioma la tiene
         String loreKey = "gem." + inst.gem().getId() + ".lore";
         if (Language.getInstance().has(loreKey)) {

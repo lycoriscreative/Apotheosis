@@ -1,5 +1,7 @@
 package dev.shadowsoffire.apotheosis.adventure.trascendencia.client;
 
+import net.minecraft.ChatFormatting;
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -200,6 +202,14 @@ public class TrascendenciaTooltip {
                             this.rows.add(new Row(seq, null, first ? inst : null, true));
                             widest = Math.max(widest, this.font.width(seq) + 11);
                             first = false;
+                        }
+                        // subestadísticas de la gema, debajo de lo que suma
+                        for (Component sub : Substats.describe(inst.gemStack())) {
+                            Component line = Component.literal("· ").withStyle(ChatFormatting.DARK_GRAY).append(sub);
+                            for (FormattedCharSequence seq : this.font.split(line, 200 - 11)) {
+                                this.rows.add(new Row(seq, null, null, true));
+                                widest = Math.max(widest, this.font.width(seq) + 11);
+                            }
                         }
                     }
                     else {

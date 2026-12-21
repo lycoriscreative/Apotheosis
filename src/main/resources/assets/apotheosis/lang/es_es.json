@@ -932,5 +932,22 @@
     "element.trascendencia.light": "Luz",
     "element.trascendencia.primordial": "Primordial",
     "element.trascendencia.arcane": "Mágico",
-    "socket.apotheosis.empty": "Vacía"
+    "socket.apotheosis.empty": "Vacía",
+    "tooltip.trascendencia.substats": "Subestadísticas:",
+    "substat.trascendencia.health.flat": "+%s de vida",
+    "substat.trascendencia.health.pct": "+%s%% de vida",
+    "substat.trascendencia.defense.flat": "+%s de defensa",
+    "substat.trascendencia.defense.pct": "+%s%% de defensa",
+    "substat.trascendencia.damage.flat": "+%s de daño",
+    "substat.trascendencia.damage.pct": "+%s%% de daño",
+    "substat.trascendencia.armor_pierce.flat": "+%s de penetración de armadura",
+    "substat.trascendencia.armor_pierce.pct": "+%s%% de penetración de armadura",
+    "substat.trascendencia.crit_chance.pct": "+%s%% de prob. de crítico",
+    "substat.trascendencia.crit_damage.pct": "+%s%% de daño crítico",
+    "substat.trascendencia.elemental_damage.pct": "+%s%% de daño elemental",
+    "substat.trascendencia.elemental_resistance.pct": "+%s%% de resistencia elemental",
+    "substat.trascendencia.attack_speed.pct": "+%s%% de velocidad de ataque",
+    "substat.trascendencia.life_steal.pct": "+%s%% de robo de vida",
+    "substat.trascendencia.dodge.pct": "+%s%% de esquiva",
+    "substat.trascendencia.healing.pct": "+%s%% de curación recibida"
 }

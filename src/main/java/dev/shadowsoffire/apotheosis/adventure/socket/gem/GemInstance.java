@@ -1,5 +1,6 @@
 package dev.shadowsoffire.apotheosis.adventure.socket.gem;
 
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -134,6 +135,7 @@ public record GemInstance(DynamicHolder<Gem> gem, LootCategory cat, ItemStack ge
         for (EquipmentSlot itemSlot : this.cat.getSlots()) {
             if (itemSlot == slot) {
                 this.ifPresent(b -> b.addModifiers(this.gemStack, this.rarity.get(), map));
+                if (this.isValid()) Substats.addModifiers(this.gemStack, map);
             }
         }
     }

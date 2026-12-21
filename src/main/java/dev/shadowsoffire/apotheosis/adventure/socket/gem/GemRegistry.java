@@ -1,5 +1,6 @@
 package dev.shadowsoffire.apotheosis.adventure.socket.gem;
 
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.util.function.Predicate;
 
 import com.google.common.base.Preconditions;
@@ -55,6 +56,7 @@ public class GemRegistry extends WeightedDynamicRegistry<Gem> {
         ItemStack stack = new ItemStack(Items.GEM.get());
         GemItem.setGem(stack, gem);
         AffixHelper.setRarity(stack, rarity);
+        Substats.roll(stack, gem, rarity, RandomSource.create());
         return stack;
     }
 

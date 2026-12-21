@@ -1345,5 +1345,22 @@
     "element.trascendencia.darkness": "Darkness",
     "element.trascendencia.light": "Light",
     "element.trascendencia.primordial": "Primordial",
-    "element.trascendencia.arcane": "Arcane"
+    "element.trascendencia.arcane": "Arcane",
+    "tooltip.trascendencia.substats": "Substats:",
+    "substat.trascendencia.health.flat": "+%s Health",
+    "substat.trascendencia.health.pct": "+%s%% Health",
+    "substat.trascendencia.defense.flat": "+%s Armor",
+    "substat.trascendencia.defense.pct": "+%s%% Armor",
+    "substat.trascendencia.damage.flat": "+%s Damage",
+    "substat.trascendencia.damage.pct": "+%s%% Damage",
+    "substat.trascendencia.armor_pierce.flat": "+%s Armor Pierce",
+    "substat.trascendencia.armor_pierce.pct": "+%s%% Armor Shred",
+    "substat.trascendencia.crit_chance.pct": "+%s%% Crit Chance",
+    "substat.trascendencia.crit_damage.pct": "+%s%% Crit Damage",
+    "substat.trascendencia.elemental_damage.pct": "+%s%% Elemental Damage",
+    "substat.trascendencia.elemental_resistance.pct": "+%s%% Elemental Resistance",
+    "substat.trascendencia.attack_speed.pct": "+%s%% Attack Speed",
+    "substat.trascendencia.life_steal.pct": "+%s%% Life Steal",
+    "substat.trascendencia.dodge.pct": "+%s%% Dodge Chance",
+    "substat.trascendencia.healing.pct": "+%s%% Healing Received"
 }

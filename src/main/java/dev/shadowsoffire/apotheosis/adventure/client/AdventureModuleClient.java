@@ -1,5 +1,6 @@
 package dev.shadowsoffire.apotheosis.adventure.client;
 
+import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -220,6 +221,7 @@ public class AdventureModuleClient {
         ItemStack stack = e.getStack();
         for (GemInstance gem : SocketHelper.getGems(stack)) {
             gem.getUUIDs().forEach(e::skipUUID);
+            Substats.uuids(gem.gemStack()).forEach(e::skipUUID);
         }
     }
 
