@@ -1360,5 +1360,22 @@
     "lore.trascendencia.terramity.gaias_tempest": "La tierra también se enoja. Cuando lo hace, usa esto.",
     "lore.trascendencia.apprenticecodex.illuminate_stellar_staff": "La aprendiz Nimue la usó para prender un sol pequeño en plena noche. El sol se apagó; la vara todavía no.",
     "lore.trascendencia.terramity.blasphemic_rapture": "Un arma que reza al revés. Cada plegaria que pronuncia es un insulto a algún dios.",
-    "lore.trascendencia.eternal_starlight.energy_boomerang": "Siempre vuelve, pero nunca por el mismo camino."
+    "lore.trascendencia.eternal_starlight.energy_boomerang": "Siempre vuelve, pero nunca por el mismo camino.",
+    "category.trascendencia.construccion.puerta": "Puerta",
+    "category.trascendencia.construccion.valla": "Valla",
+    "category.trascendencia.construccion.puerta_valla": "Puerta de valla",
+    "category.trascendencia.construccion.construccion_otra": "Otros de construcción",
+    "category.trascendencia.construccion.tablones": "Tablones",
+    "category.trascendencia.construccion.losa": "Losa",
+    "category.trascendencia.construccion.escaleras": "Escaleras",
+    "category.trascendencia.construccion.trampilla": "Trampilla",
+    "category.trascendencia.construccion.bloque": "Bloque",
+    "category.trascendencia.construccion.pilar_viga": "Pilar y viga",
+    "category.trascendencia.construccion.ladrillos": "Ladrillos y baldosas",
+    "category.trascendencia.construccion.muro": "Muro",
+    "category.trascendencia.construccion.ventana_vidrio": "Ventana y vidrio",
+    "category.trascendencia.construccion.camino_suelo": "Camino y suelo",
+    "category.trascendencia.construccion.barandal": "Barandal y baranda",
+    "category.trascendencia.construccion.tejado": "Tejado",
+    "category.trascendencia.herramientas.multiherramienta": "Multiherramienta"
 }
