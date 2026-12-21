@@ -953,5 +953,8 @@
     "tooltip.trascendencia.scroll_hint": "Shift + rueda para ver más ▼",
     "tooltip.trascendencia.scroll_hint_pinned": "Rueda para ver más ▼",
     "tooltip.trascendencia.compare_waiting": "Comparando: %s · Alt sobre otro ítem",
-    "tooltip.trascendencia.compare_exit": "Esc para salir de la comparación"
+    "tooltip.trascendencia.compare_exit": "Esc para salir de la comparación",
+    "tooltip.trascendencia.durability": "DURABILIDAD",
+    "tooltip.trascendencia.unbreakable": "Irrompible",
+    "tooltip.trascendencia.enchantments": "Encantamientos"
 }

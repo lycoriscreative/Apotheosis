@@ -1,5 +1,10 @@
 package dev.shadowsoffire.apotheosis.adventure.trascendencia.client;
 
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantment;
+import java.util.Set;
+import java.util.Map;
+import java.util.HashSet;
 import net.minecraft.ChatFormatting;
 import dev.shadowsoffire.apotheosis.adventure.trascendencia.Substats;
 import java.util.ArrayList;
@@ -89,6 +94,35 @@ public class TrascendenciaTooltip {
         e.setCanceled(true);
     }
 
+    /** Margen arriba y abajo: 6% del alto de la pantalla, al menos 8 px. */
+    static int margin(int screenH) {
+        return Math.max(8, Math.round(screenH * 0.06F));
+    }
+
+    /** Ancho máximo de la columna de texto: en proporción al ancho de la pantalla. */
+    static int maxLeftWidth() {
+        int sw = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        return Mth.clamp(Math.round(sw * 0.30F), 150, 280);
+    }
+
+    /** Dibuja el panel nosotros mismos para ubicarlo dentro de los márgenes de la pantalla. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void place(RenderTooltipEvent.Pre e) {
+        if (e.getComponents().size() != 1 || !(e.getComponents().get(0) instanceof PanelRenderer pr)) return;
+        int sw = e.getScreenWidth(), sh = e.getScreenHeight();
+        int w = pr.getWidth(e.getFont()), h = pr.getHeight();
+        int m = margin(sh);
+        int x = e.getX() + 12;
+        if (x + w > sw - 4) x = Math.max(4, e.getX() - 16 - w);
+        int y = Mth.clamp(e.getY() - 12, m, Math.max(m, sh - m - h));
+        GuiGraphics gfx = e.getGraphics();
+        gfx.pose().pushPose();
+        gfx.pose().translate(0, 0, 400);
+        pr.renderImage(e.getFont(), x, y, gfx);
+        gfx.pose().popPose();
+        e.setCanceled(true);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void color(RenderTooltipEvent.Color e) {
         if (!qualifies(e.getItemStack())) return;
@@ -131,6 +165,10 @@ public class TrascendenciaTooltip {
         int localScroll = 0;
         PanelRenderer compareTo;
         private final List<Double> bigValues = new ArrayList<>();
+        private Component durText;
+        /** Fracción de durabilidad restante; -1 si es irrompible. */
+        private float durFrac;
+        static final int DUR_H = 14;
 
         /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
         record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
@@ -138,7 +176,12 @@ public class TrascendenciaTooltip {
         record GemCell(GemInstance inst, List<FormattedCharSequence> name, FormattedCharSequence quality, int height) {}
 
         public PanelRenderer(PanelComponent comp) {
-            this(comp, false, Minecraft.getInstance().getWindow().getGuiScaledHeight() - 16);
+            this(comp, false, defaultMaxHeight());
+        }
+
+        static int defaultMaxHeight() {
+            int sh = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+            return sh - 2 * margin(sh);
         }
 
         public PanelRenderer(PanelComponent comp, boolean pinned, int maxHeight) {
@@ -193,14 +236,22 @@ public class TrascendenciaTooltip {
             }
 
             // Líneas: todo lo que no es nombre ni lo que ya está en los números grandes
-            int maxLeft = 200;
+            int maxLeft = maxLeftWidth();
+            // durabilidad y encantamientos se muestran aparte, así que no se repiten como líneas sueltas
+            Set<String> skipExact = new HashSet<>();
+            Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(this.stack);
+            for (Map.Entry<Enchantment, Integer> en : enchants.entrySet())
+                skipExact.add(en.getKey().getFullname(en.getValue()).getString());
+            if (this.stack.isDamageableItem())
+                skipExact.add(Component.translatable("item.durability", this.stack.getMaxDamage() - this.stack.getDamageValue(), this.stack.getMaxDamage()).getString());
+            skipExact.add(Component.translatable("item.unbreakable").getString());
             String[] skip = { I18n.get(Attributes.ATTACK_DAMAGE.getDescriptionId()), I18n.get(Attributes.ARMOR.getDescriptionId()),
                 I18n.get(Attributes.ARMOR_TOUGHNESS.getDescriptionId()) };
             int widest = 0;
             for (int i = 1; i < lines.size(); i++) {
                 FormattedText t = lines.get(i);
                 String s = t.getString();
-                boolean skipLine = false;
+                boolean skipLine = skipExact.contains(s);
                 if (!this.bigNumbers.isEmpty()) {
                     for (String k : skip) {
                         if (!k.isEmpty() && s.contains(k) && !s.contains("%")) skipLine = true;
@@ -223,6 +274,31 @@ public class TrascendenciaTooltip {
                 this.rows.remove(this.rows.size() - 1);
             }
 
+            // Encantamientos: siempre todos, con nivel, aunque el ítem los tenga ocultos
+            if (!enchants.isEmpty()) {
+                this.rows.add(new Row(Component.translatable("tooltip.trascendencia.enchantments").withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText(), null, null, false));
+                for (Map.Entry<Enchantment, Integer> en : enchants.entrySet()) {
+                    Component c = Component.literal("· ").withStyle(ChatFormatting.DARK_GRAY)
+                        .append(en.getKey().getFullname(en.getValue()).copy().withStyle(en.getKey().isCurse() ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE));
+                    for (FormattedCharSequence seq : this.font.split(c, maxLeft)) {
+                        this.rows.add(new Row(seq, null, null, false));
+                        widest = Math.max(widest, this.font.width(seq));
+                    }
+                }
+            }
+
+            // Durabilidad: siempre visible, o "Irrompible"
+            boolean unbreakable = !this.stack.isDamageableItem();
+            if (unbreakable) {
+                this.durText = Component.translatable("tooltip.trascendencia.unbreakable");
+                this.durFrac = -1;
+            }
+            else {
+                int max = this.stack.getMaxDamage(), cur = max - this.stack.getDamageValue();
+                this.durText = Component.literal(String.format("%,d / %,d", cur, max));
+                this.durFrac = max <= 0 ? 1 : cur / (float) max;
+            }
+
             // Gemas engastadas: en la columna derecha va la gema con su nombre y calidad;
             // lo que suma va en la lista de stats, con un mini ícono de la gema
             int sockets = SocketHelper.getSockets(this.stack);
@@ -239,7 +315,7 @@ public class TrascendenciaTooltip {
                         int h = 18 + (n.size() + 1) * 7 + 4;
                         this.gems.add(new GemCell(inst, n, q, h));
                         boolean first = true;
-                        for (FormattedCharSequence seq : this.font.split(SocketTooltipRenderer.getSocketDesc(inst), 200 - 11)) {
+                        for (FormattedCharSequence seq : this.font.split(SocketTooltipRenderer.getSocketDesc(inst), maxLeft - 11)) {
                             this.rows.add(new Row(seq, null, first ? inst : null, true));
                             widest = Math.max(widest, this.font.width(seq) + 11);
                             first = false;
@@ -247,7 +323,7 @@ public class TrascendenciaTooltip {
                         // subestadísticas de la gema, debajo de lo que suma
                         for (Component sub : Substats.describe(inst.gemStack())) {
                             Component line = Component.literal("· ").withStyle(ChatFormatting.DARK_GRAY).append(sub);
-                            for (FormattedCharSequence seq : this.font.split(line, 200 - 11)) {
+                            for (FormattedCharSequence seq : this.font.split(line, maxLeft - 11)) {
                                 this.rows.add(new Row(seq, null, null, true));
                                 widest = Math.max(widest, this.font.width(seq) + 11);
                             }
@@ -263,7 +339,7 @@ public class TrascendenciaTooltip {
             for (String[] b : this.bigNumbers) {
                 bigW += Math.max(this.font.width(b[0]) * 0.75F, this.font.width(b[1]) * 1.5F) + 12 + (pinned ? 22 : 0);
             }
-            this.leftWidth = Math.max(Math.max(widest, bigW), 120);
+            this.leftWidth = Math.max(Math.max(widest, bigW), 140);
             int bodyW = this.leftWidth + (this.gems.isEmpty() ? 0 : 10 + GEM_COL);
             int headW = Math.max(this.font.width(this.name) + 16, this.banner == null ? 0 : (int) (this.font.width(this.banner) * 0.75F) + 30);
             this.width = PAD * 2 + Math.max(bodyW, headW);
@@ -274,7 +350,7 @@ public class TrascendenciaTooltip {
             if (!this.chips.isEmpty()) hh += 12;
             this.headerHeight = hh + 6;
 
-            int left = (this.bigNumbers.isEmpty() ? 0 : 24) + this.rows.size() * LINE;
+            int left = (this.bigNumbers.isEmpty() ? 0 : 24) + DUR_H + this.rows.size() * LINE;
             int right = 0;
             if (!this.gems.isEmpty()) {
                 right = 10;
@@ -485,6 +561,20 @@ public class TrascendenciaTooltip {
                 }
                 ly += 24;
             }
+            // durabilidad
+            small(gfx, Component.translatable("tooltip.trascendencia.durability"), lx, ly + 1, 0xFF8A8A8A, 0.75F, false);
+            int dx = lx + (int) (font.width(Component.translatable("tooltip.trascendencia.durability")) * 0.75F) + 5;
+            if (this.durFrac < 0) {
+                gfx.drawString(font, this.durText, dx, ly - 1, 0xFF9FD8FF, true);
+            }
+            else {
+                int bw = 50;
+                int col = this.durFrac > 0.5F ? 0xFF55DD55 : this.durFrac > 0.2F ? 0xFFE0C040 : 0xFFE05050;
+                gfx.fill(dx, ly + 2, dx + bw, ly + 5, 0xFF202020);
+                gfx.fill(dx, ly + 2, dx + Math.round(bw * this.durFrac), ly + 5, col);
+                small(gfx, this.durText, dx + bw + 5, ly + 1, 0xFFD0D0D0, 0.75F, false);
+            }
+            ly += DUR_H;
             for (Row r : this.rows) {
                 int tx = r.indent() ? lx + 11 : lx;
                 if (r.icon() != null) {

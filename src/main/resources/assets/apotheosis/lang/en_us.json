@@ -1366,5 +1366,8 @@
     "tooltip.trascendencia.scroll_hint": "Shift + scroll for more ▼",
     "tooltip.trascendencia.scroll_hint_pinned": "Scroll for more ▼",
     "tooltip.trascendencia.compare_waiting": "Comparing: %s · Alt over another item",
-    "tooltip.trascendencia.compare_exit": "Esc to close the comparison"
+    "tooltip.trascendencia.compare_exit": "Esc to close the comparison",
+    "tooltip.trascendencia.durability": "DURABILITY",
+    "tooltip.trascendencia.unbreakable": "Unbreakable",
+    "tooltip.trascendencia.enchantments": "Enchantments"
 }

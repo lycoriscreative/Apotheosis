@@ -118,7 +118,8 @@ public class ComparePanels {
             gfx.drawCenteredString(font, msg, sw / 2, 7, 0xFFE0E0E0);
         }
         else {
-            int maxH = sh - 20;
+            int m = TrascendenciaTooltip.margin(sh);
+            int maxH = sh - 2 * m;
             PanelRenderer a = new PanelRenderer(new PanelComponent(first, lines(first)), true, maxH);
             PanelRenderer b = new PanelRenderer(new PanelComponent(second, lines(second)), true, maxH);
             b.compareTo = a;
@@ -128,7 +129,7 @@ public class ComparePanels {
             b.localScroll = scrollB;
             int wa = a.widthPx(), wb = b.widthPx();
             int xa = Math.max(4, (sw - (wa + wb + 12)) / 2), xb = xa + wa + 12;
-            int y = 12;
+            int y = m;
             a.renderImage(font, xa, y, gfx);
             b.renderImage(font, xb, y, gfx);
             rectA = new int[] { xa, y, wa, a.getHeight(), a.overflow() };
