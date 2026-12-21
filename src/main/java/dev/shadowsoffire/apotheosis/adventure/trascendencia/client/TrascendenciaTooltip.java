@@ -78,7 +78,7 @@ public class TrascendenciaTooltip {
     // ---------------------------------------------------------------------------------------------
 
     static final int PAD = 8;
-    static final int GEM_COL = 96;
+    static final int GEM_COL = 64;
     static final int LINE = 10;
 
     public static class PanelRenderer implements ClientTooltipComponent {
@@ -99,9 +99,10 @@ public class TrascendenciaTooltip {
         private final int headerHeight;
         private final int bodyHeight;
 
-        record Row(FormattedCharSequence text, Element icon) {}
+        /** Una línea de stats; icon es el elemento y gem la gema que la aporta, si hay. */
+        record Row(FormattedCharSequence text, Element icon, GemInstance gem, boolean indent) {}
 
-        record GemCell(GemInstance inst, List<FormattedCharSequence> name, FormattedCharSequence quality, List<FormattedCharSequence> bonus, int height) {}
+        record GemCell(GemInstance inst, List<FormattedCharSequence> name, FormattedCharSequence quality, int height) {}
 
         public PanelRenderer(PanelComponent comp) {
             this.stack = comp.stack();
@@ -168,17 +169,19 @@ public class TrascendenciaTooltip {
                     if (s.contains(I18n.get(el.damage.get().getDescriptionId())) || s.contains(I18n.get(el.resistance.get().getDescriptionId()))) icon = el;
                 }
                 int indent = icon == null ? 0 : 11;
+                boolean firstLine = true;
                 for (FormattedCharSequence seq : this.font.split(t, maxLeft - indent)) {
-                    this.rows.add(new Row(seq, icon));
+                    this.rows.add(new Row(seq, firstLine ? icon : null, null, indent > 0));
                     widest = Math.max(widest, this.font.width(seq) + indent);
-                    icon = null;
+                    firstLine = false;
                 }
             }
             while (!this.rows.isEmpty() && this.font.width(this.rows.get(this.rows.size() - 1).text()) == 0) {
                 this.rows.remove(this.rows.size() - 1);
             }
 
-            // Gemas engastadas: icono, nombre, calidad y lo que suman en este ítem
+            // Gemas engastadas: en la columna derecha va la gema con su nombre y calidad;
+            // lo que suma va en la lista de stats, con un mini ícono de la gema
             int sockets = SocketHelper.getSockets(this.stack);
             if (sockets > 0) {
                 List<GemInstance> list = SocketHelper.getGems(this.stack);
@@ -190,12 +193,17 @@ public class TrascendenciaTooltip {
                         List<FormattedCharSequence> n = this.font.split(gemName, w);
                         FormattedCharSequence q = Component.translatable("gem_quality." + inst.rarity().getId())
                             .withStyle(Style.EMPTY.withColor(inst.rarity().get().getColor())).getVisualOrderText();
-                        List<FormattedCharSequence> b = this.font.split(SocketTooltipRenderer.getSocketDesc(inst), w);
-                        int h = 18 + (int) Math.ceil((n.size() + 1 + b.size()) * 9 * 0.75F) + 4;
-                        this.gems.add(new GemCell(inst, n, q, b, h));
+                        int h = 18 + (n.size() + 1) * 7 + 4;
+                        this.gems.add(new GemCell(inst, n, q, h));
+                        boolean first = true;
+                        for (FormattedCharSequence seq : this.font.split(SocketTooltipRenderer.getSocketDesc(inst), 200 - 11)) {
+                            this.rows.add(new Row(seq, null, first ? inst : null, true));
+                            widest = Math.max(widest, this.font.width(seq) + 11);
+                            first = false;
+                        }
                     }
                     else {
-                        this.gems.add(new GemCell(null, this.font.split(Component.translatable("socket.apotheosis.empty"), w), null, List.of(), 18 + 9 + 4));
+                        this.gems.add(new GemCell(null, this.font.split(Component.translatable("socket.apotheosis.empty"), w), null, 18 + 7 + 4));
                     }
                 }
             }
@@ -311,10 +319,17 @@ public class TrascendenciaTooltip {
                 ly += 24;
             }
             for (Row r : this.rows) {
-                int tx = lx;
+                int tx = r.indent() ? lx + 11 : lx;
                 if (r.icon() != null) {
                     Icons.draw(gfx, r.icon(), lx, ly);
-                    tx += 11;
+                }
+                else if (r.gem() != null) {
+                    // mini ícono de la gema que aporta esta línea
+                    gfx.pose().pushPose();
+                    gfx.pose().translate(lx, ly - 0.5F, 0);
+                    gfx.pose().scale(0.5F, 0.5F, 1);
+                    gfx.renderFakeItem(r.gem().gemStack(), 0, 0);
+                    gfx.pose().popPose();
                 }
                 gfx.drawString(font, r.text(), tx, ly, 0xFFD6D6D6, true);
                 ly += LINE;
@@ -342,10 +357,6 @@ public class TrascendenciaTooltip {
                     }
                     if (g.quality() != null) {
                         smallSeq(gfx, g.quality(), gx + GEM_COL / 2, ty, 0xFFFFFFFF);
-                        ty += 7;
-                    }
-                    for (FormattedCharSequence s : g.bonus()) {
-                        smallSeq(gfx, s, gx + GEM_COL / 2, ty, 0xFFAABBCC);
                         ty += 7;
                     }
                     gy += g.height();
